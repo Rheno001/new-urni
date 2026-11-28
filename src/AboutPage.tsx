@@ -4,10 +4,6 @@ import { Navbar } from "./components/landing/Navbar/Navbar";
 import { Reveal } from "./components/animations/ScrollReveal";
 import cursorIcon from "./assets/URNI LOGO - ICON.svg";
 import nigeriaMap from "./assets/Nigeria Map.png";
-import aboutHero from "./assets/hero-about.png";
-import aboutHero1 from "./assets/About-hero-1.png";
-import aboutHero2 from "./assets/About-hero-2.png";
-import aboutHero3 from "./assets/About-hero-3.png";
 import aboutStory from "./assets/About-us-2.jpg";
 import abdulkadirImage from "./assets/Mr-Abdul.png";
 import obiageriImage from "./assets/Mrs-Oby.png";
@@ -16,12 +12,7 @@ import joshuaImage from "./assets/Mr-Joshua.png";
 import confidenceImage from "./assets/Ms-Confidence.png";
 import patronImage from "./assets/Patron-img.png";
 
-const heroSlides = [
-  { image: aboutHero, alt: "URNI team members working together" },
-  { image: aboutHero1, alt: "URNI volunteers greeting one another at a community event" },
-  { image: aboutHero2, alt: "Young Nigerians holding flags at a URNI event" },
-  { image: aboutHero3, alt: "Nigerian leaders and community representatives at an event" },
-];
+const aboutHeroVideoId = "BfNcmQ6JNYM";
 
 const team = [
   {
@@ -153,60 +144,44 @@ function PillarArtwork({
 }
 
 export function AboutPage() {
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [previousSlide, setPreviousSlide] = useState<number | null>(null);
+  const [heroVideoPlaying, setHeroVideoPlaying] = useState(
+    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
 
   useEffect(() => {
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (motionPreference.matches) return;
+    const stopForReducedMotion = (event: MediaQueryListEvent) => {
+      if (event.matches) setHeroVideoPlaying(false);
+    };
 
-    const intervalId = window.setInterval(() => {
-      setPreviousSlide(activeSlide);
-      setActiveSlide((activeSlide + 1) % heroSlides.length);
-    }, 5000);
-
-    return () => window.clearInterval(intervalId);
-  }, [activeSlide]);
-
-  useEffect(() => {
-    if (previousSlide === null) return;
-
-    const timeoutId = window.setTimeout(() => setPreviousSlide(null), 900);
-    return () => window.clearTimeout(timeoutId);
-  }, [previousSlide]);
-
-  const showSlide = (index: number) => {
-    const nextSlide = (index + heroSlides.length) % heroSlides.length;
-    if (nextSlide === activeSlide) return;
-
-    setPreviousSlide(activeSlide);
-    setActiveSlide(nextSlide);
-  };
+    motionPreference.addEventListener("change", stopForReducedMotion);
+    return () => motionPreference.removeEventListener("change", stopForReducedMotion);
+  }, []);
 
   return (
     <div
-      className="w-full overflow-x-clip bg-white text-[#333]"
+      className="urni-brand-cursor w-full overflow-x-clip bg-white text-[#333]"
       style={{ cursor: `url(${cursorIcon}) 8 8, auto` }}
     >
       <Navbar overlapsHero />
 
       <main>
         <section id="about-hero" className="relative isolate h-[100svh] min-h-[560px] overflow-hidden bg-[#102e25]">
-          {previousSlide !== null && (
-            <img
-              key={heroSlides[previousSlide].image}
-              src={heroSlides[previousSlide].image}
-              alt=""
+          {heroVideoPlaying && (
+            <iframe
+              title="Rise Up Patriots Conference 3.0 — URNI event video"
+              src={`https://www.youtube-nocookie.com/embed/${aboutHeroVideoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${aboutHeroVideoId}&playsinline=1&rel=0`}
               aria-hidden="true"
-              className="hero-slide-out absolute inset-0 h-full w-full object-cover object-center"
+              tabIndex={-1}
+              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 border-0"
+              style={{
+                width: "max(100%, 177.78vh)",
+                height: "max(100%, 56.25vw)",
+              }}
+              referrerPolicy="strict-origin-when-cross-origin"
+              allow="autoplay; encrypted-media; picture-in-picture; web-share"
             />
           )}
-          <img
-            key={heroSlides[activeSlide].image}
-            src={heroSlides[activeSlide].image}
-            alt={heroSlides[activeSlide].alt}
-            className="hero-slide-in absolute inset-0 h-full w-full object-cover object-center"
-          />
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-r from-[#081d16]/90 via-[#081d16]/60 to-[#081d16]/10"
@@ -247,44 +222,16 @@ export function AboutPage() {
               </a>
             </Reveal>
           </div>
-          <div className="absolute inset-x-5 bottom-6 z-10 flex items-center justify-between sm:inset-x-8 lg:inset-x-12">
-            <span className="text-xs font-black tracking-[0.18em] text-white/80">
-              0{activeSlide + 1} <span className="mx-1 text-white/45">/</span>{" "}
-              0{heroSlides.length}
-            </span>
-            <div className="flex items-center gap-2.5">
-              <button
-                type="button"
-                aria-label="Previous image"
-                onClick={() => showSlide(activeSlide - 1)}
-                className="grid h-10 w-10 place-items-center rounded-full border border-white/50 bg-black/20 text-xl font-bold text-white backdrop-blur transition hover:bg-white hover:text-[#075b49]"
-              >
-                ‹
-              </button>
-              {heroSlides.map((slide, index) => (
-                <button
-                  key={slide.image}
-                  type="button"
-                  aria-label={`Show image ${index + 1}`}
-                  aria-current={index === activeSlide}
-                  onClick={() => showSlide(index)}
-                  className={`h-2.5 rounded-full transition-all ${
-                    index === activeSlide
-                      ? "w-7 bg-white"
-                      : "w-2.5 bg-white/55 hover:bg-white/90"
-                  }`}
-                />
-              ))}
-              <button
-                type="button"
-                aria-label="Next image"
-                onClick={() => showSlide(activeSlide + 1)}
-                className="grid h-10 w-10 place-items-center rounded-full border border-white/50 bg-black/20 text-xl font-bold text-white backdrop-blur transition hover:bg-white hover:text-[#075b49]"
-              >
-                ›
-              </button>
-            </div>
-          </div>
+          <button
+            type="button"
+            aria-label={heroVideoPlaying ? "Pause background video" : "Play background video"}
+            aria-pressed={heroVideoPlaying}
+            onClick={() => setHeroVideoPlaying((playing) => !playing)}
+            className="absolute inset-x-5 bottom-6 z-10 ml-auto inline-flex w-fit items-center gap-2 rounded-full border border-white/50 bg-black/25 px-4 py-2.5 text-xs font-extrabold text-white backdrop-blur transition hover:bg-white hover:text-[#075b49] sm:inset-x-8 lg:inset-x-12"
+          >
+            <span aria-hidden="true">{heroVideoPlaying ? "Ⅱ" : "▶"}</span>
+            {heroVideoPlaying ? "Pause video" : "Play video"}
+          </button>
         </section>
 
         <section
@@ -313,29 +260,35 @@ export function AboutPage() {
                 <span className="text-[#0b755b]">shared with the world.</span>
               </h2>
               <p className="mt-6 text-lg leading-8 text-[#52615b]">
-                URNI is a non-governmental organization dedicated to
-                showcasing Nigeria&apos;s true potential—its people and
-                heritage. We use information technology and community
-                engagement to share a dynamic, rich and multifaceted picture
-                of our country.
+                Founded in 2007, Unveiling and Rebranding Nigeria Initiative
+                (URNI) is a non-governmental organization dedicated to
+                showcasing Nigeria&apos;s true potential, its people and
+                heritage to the world. We leverage information technology and
+                community engagement to present Nigeria as a dynamic, rich
+                and multifaceted country with vast potential.
               </p>
-              <div className="mt-7 grid gap-4 sm:grid-cols-2">
-                <article className="rounded-[24px] border border-[#e9e3d6] bg-[#fbf8f0] p-5 transition duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(24,43,37,0.08)]">
-                  <span className="font-['Caveat'] text-2xl font-bold text-[#c8952e]">
-                    01 / Technology
-                  </span>
-                  <p className="mt-2 text-sm leading-6 text-[#52615b]">
-                    Sharing information about Nigeria supported by verifiable
-                    facts and figures.
+              <div className="mt-7 space-y-5">
+                <article className="border-l-2 border-[#c8952e] pl-5">
+                  <h3 className="text-xs font-black uppercase tracking-[0.16em] text-[#987222]">
+                    Why we were formed
+                  </h3>
+                  <p className="mt-2 text-sm leading-7 text-[#52615b] sm:text-base">
+                    URNI exists to unveil Nigeria as a dynamic, rich and
+                    multifaceted country, highlighting its potential and
+                    inspiring patriotism through information and community
+                    engagement.
                   </p>
                 </article>
-                <article className="rounded-[24px] border border-[#dcebe1] bg-[#eef8f1] p-5 transition duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(24,43,37,0.08)]">
-                  <span className="font-['Caveat'] text-2xl font-bold text-[#0b755b]">
-                    02 / Community
-                  </span>
-                  <p className="mt-2 text-sm leading-6 text-[#52615b]">
-                    Creating spaces for nation-building through town halls,
-                    skills meetings, opinion polls and resource tours.
+                <article className="border-l-2 border-[#0b755b] pl-5">
+                  <h3 className="text-xs font-black uppercase tracking-[0.16em] text-[#0b755b]">
+                    What we do
+                  </h3>
+                  <p className="mt-2 text-sm leading-7 text-[#52615b] sm:text-base">
+                    Our technology arm shares verifiable facts and figures
+                    about Nigeria. Our community engagement arm coordinates
+                    nation-building events, including town halls,
+                    entrepreneurial skills meetings, opinion polls and
+                    natural-resource tours.
                   </p>
                 </article>
               </div>
@@ -507,7 +460,7 @@ export function AboutPage() {
           <div className="mx-auto max-w-[1240px]">
             <Reveal
               direction="up"
-              className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+              className="mb-10 flex flex-col items-center gap-4 text-center"
             >
               <div>
                 <p className="font-['Caveat'] text-3xl font-bold text-[#c8952e] sm:text-4xl">
@@ -517,9 +470,9 @@ export function AboutPage() {
                   Meet the team
                 </h2>
               </div>
-              <p className="max-w-md text-base leading-7 text-[#52615b]">
-                Different strengths, one shared commitment to telling a more
-                complete story of Nigeria.
+              <p className="max-w-2xl text-base leading-7 text-[#52615b]">
+                Meet the people leading URNI&apos;s work in technology and
+                community engagement.
               </p>
             </Reveal>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
@@ -613,22 +566,7 @@ export function AboutPage() {
 
       </main>
 
-      <Footer
-        description="We project the positive image of Nigeria through technology and community engagement."
-        phone="0817 764 0051, 0915 555 8929"
-        email="unveilnigeria@gmail.com"
-        location="Suite F2 Melita Plaza, Area 11, Garki, Abuja."
-        organisationName="URNI"
-        quickLinks={["About", "Impact", "Programmes", "Stories"]}
-        programmes={["Education", "Health", "Women & Youth", "Resilience"]}
-        socials={[
-          { label: "Facebook", href: "https://www.facebook.com/unveilingnigeria" },
-          { label: "Instagram", href: "https://www.instagram.com/unveilingnigeria?igsh=MXh0enhhNDBrZ29ucg==" },
-          { label: "X", href: "https://x.com/unveilingng" },
-          { label: "YouTube", href: "https://www.youtube.com/@unveilingrebrandingnigeria351" },
-          { label: "TikTok", href: "https://www.tiktok.com/@unveilingnigeria?_t=ZS-8ycVqpqZ4Vt&_r=1" },
-        ]}
-      />
+      <Footer />
     </div>
   );
 }

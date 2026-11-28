@@ -20,11 +20,29 @@ export function Reveal({
   once = true,
 }: RevealProps) {
   const [isVisible, setIsVisible] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
   const elementRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const motionPreference = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
+    const updatePreference = () =>
+      setPrefersReducedMotion(motionPreference.matches);
+
+    updatePreference();
+    motionPreference.addEventListener("change", updatePreference);
+    return () =>
+      motionPreference.removeEventListener("change", updatePreference);
+  }, []);
+
+  useEffect(() => {
     const node = elementRef.current;
-    if (!node) return;
+    if (!node || prefersReducedMotion) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -48,10 +66,10 @@ export function Reveal({
     return () => {
       observer.disconnect();
     };
-  }, [threshold, once]);
+  }, [threshold, once, prefersReducedMotion]);
 
   const getTransformStyle = () => {
-    if (isVisible) {
+    if (isVisible || prefersReducedMotion) {
       return "opacity-100 translate-x-0 translate-y-0 scale-100";
     }
 
@@ -77,8 +95,8 @@ export function Reveal({
       ref={elementRef}
       className={`transition-all ease-[cubic-bezier(0.16,1,0.3,1)] ${getTransformStyle()} ${className}`}
       style={{
-        transitionDuration: `${duration}ms`,
-        transitionDelay: `${delay}ms`,
+        transitionDuration: prefersReducedMotion ? "0ms" : `${duration}ms`,
+        transitionDelay: prefersReducedMotion ? "0ms" : `${delay}ms`,
       }}
     >
       {children}

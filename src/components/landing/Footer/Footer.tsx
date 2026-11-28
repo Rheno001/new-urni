@@ -23,13 +23,30 @@ type FooterProps = {
 }
 
 const CURRENT_YEAR = new Date().getFullYear()
+const programmePaths: Record<string, string> = {
+  'Rise Up Patriots Conference': '/programmes/rise-up-patriots',
+  'Rise Up Patriots Conference Series': '/programmes/rise-up-patriots',
+  'Rise Up Patriots Conference 1.0': '/programmes/rise-up-patriots-1',
+  'Rise Up Patriots Conference 2.0': '/programmes/rise-up-patriots-2',
+  'Rise Up Patriots Conference 3.0': '/programmes/rise-up-patriots-3',
+  'URNI Novelty Match': '/programmes/urni-novelty-match',
+  'Nigeria Through My Lens': '/programmes/nigeria-through-my-lens',
+  'FOP Book Distribution': '/programmes/fop-book-distribution',
+  'Digital Literacy Training': '/programmes/diaspora-digital-skills',
+  'Diaspora-Supported Computer Literacy & Digital Skills':
+    '/programmes/diaspora-digital-skills',
+  'Community & Civic Outreach': '/programmes/community-civic-outreach',
+  'Visit to IDP Camp': '/programmes/idp-camp-visit',
+  Projects: '/programmes#projects',
+  'Contact Us': '/contact',
+}
 
 export function Footer({
-  description = 'We support practical action, inclusive development and community-led change across Nigeria.',
-  phone = '+234 800 000 0000',
-  email = 'hello@urni.org',
-  location = 'Nigeria',
-  quickLinks = ['About', 'Impact', 'Partners', 'Stories'],
+  description = 'We support community-led action, youth empowerment and inclusive development that helps people thrive with dignity.',
+  phone = '08177640051, 09155558929',
+  email = 'info@unveilingnigeria.ng',
+  location = 'Abuja, FCT, Nigeria',
+  quickLinks = ['About', 'Impact', 'Programmes', 'Stories'],
   programmes = ['Education', 'Health', 'Women & Youth', 'Resilience'],
   socials = [
     { label: 'Instagram', href: '#' },
@@ -85,10 +102,10 @@ export function Footer({
               <ul className="m-0 flex list-none flex-col gap-3 p-0">
                 {quickLinks.map((item) => (
                   <li key={item}>
-                    {item === 'About' ? (
-                      <Link to="/about-us" className="inline-flex items-center gap-2 text-white/80 transition hover:text-white">{item}</Link>
+                    {item === 'About' || item === 'Programmes' ? (
+                      <Link to={item === 'About' ? '/about-us' : '/programmes'} className="inline-flex items-center gap-2 text-white/80 transition hover:text-white">{item}</Link>
                     ) : (
-                      <a href="#" className="inline-flex items-center gap-2 text-white/80 transition hover:text-white">{item}</a>
+                      <Link to={programmePaths[item] ?? '/programmes#projects'} className="inline-flex items-center gap-2 text-white/80 transition hover:text-white">{item}</Link>
                     )}
                   </li>
                 ))}
@@ -100,7 +117,12 @@ export function Footer({
               <ul className="m-0 flex list-none flex-col gap-3 p-0">
                 {programmes.map((item) => (
                   <li key={item}>
-                    <a href="#" className="inline-flex items-center gap-2 text-white/80 transition hover:text-white">{item}</a>
+                    <Link
+                      to={programmePaths[item] ?? '/programmes#programmes'}
+                      className="inline-flex items-center gap-2 text-white/80 transition hover:text-white"
+                    >
+                      {item}
+                    </Link>
                   </li>
                 ))}
               </ul>

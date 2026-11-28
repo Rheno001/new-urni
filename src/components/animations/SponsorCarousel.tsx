@@ -1,3 +1,4 @@
+import { useState } from "react";
 import deMiposLogo from "../../assets/DE MIPOS LUXURY SUITE.png";
 import eagleNetLogo from "../../assets/EAGLENET LOGISTICS.png";
 import ipnxLogo from "../../assets/IPNX.png";
@@ -66,6 +67,7 @@ const SPONSORS: Sponsor[] = [
 ];
 
 export function SponsorCarousel() {
+  const [isPaused, setIsPaused] = useState(false);
   // Duplicate the sponsors array to guarantee continuous, seamless infinite loop
   const duplicatedSponsors = [...SPONSORS, ...SPONSORS, ...SPONSORS];
 
@@ -95,7 +97,20 @@ export function SponsorCarousel() {
       </div>
 
       {/* Marquee wrapper with gradient fade edges */}
-      <div className="group relative w-full overflow-hidden py-4">
+      <div
+        className="relative w-full overflow-hidden py-4"
+        onPointerEnter={() => setIsPaused(true)}
+        onPointerLeave={() => setIsPaused(false)}
+        onPointerDown={(event) => {
+          if (event.pointerType === "touch") setIsPaused(true);
+        }}
+        onPointerUp={(event) => {
+          if (event.pointerType === "touch") setIsPaused(false);
+        }}
+        onPointerCancel={(event) => {
+          if (event.pointerType === "touch") setIsPaused(false);
+        }}
+      >
         {/* Left Gradient Fade */}
         <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-16 bg-gradient-to-r from-[#f1ffef] via-[#f1ffef]/80 to-transparent sm:w-28 md:w-40" />
 
@@ -103,11 +118,14 @@ export function SponsorCarousel() {
         <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-16 bg-gradient-to-l from-[#f1ffef] via-[#f1ffef]/80 to-transparent sm:w-28 md:w-40" />
 
         {/* Infinite Sliding Track */}
-        <div className="flex w-max animate-marquee-infinite items-center gap-6 group-hover:[animation-play-state:paused]">
+        <div
+          className="flex w-max animate-marquee-infinite items-center gap-6"
+          style={{ animationPlayState: isPaused ? "paused" : "running" }}
+        >
           {duplicatedSponsors.map((sponsor, idx) => (
             <div
               key={`${sponsor.name}-${idx}`}
-              className="group/card relative flex h-24 w-52 shrink-0 items-center justify-center rounded-2xl border border-[#dfe9e1] bg-white/90 p-4 shadow-[0_8px_24px_rgba(1,68,33,0.05)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#025836]/40 hover:bg-white hover:shadow-[0_16px_36px_rgba(2,88,54,0.12)] md:h-28 md:w-64"
+              className="group/card relative flex h-24 w-52 shrink-0 items-center justify-center rounded-2xl border border-[#dfe9e1] bg-white/90 p-4 shadow-[0_8px_24px_rgba(1,68,33,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#025836]/40 hover:bg-white hover:shadow-[0_16px_36px_rgba(2,88,54,0.12)] md:h-28 md:w-64"
             >
               <div className="flex h-full w-full items-center justify-center p-2">
                 <img
@@ -115,6 +133,7 @@ export function SponsorCarousel() {
                   alt={`${sponsor.name} logo`}
                   className={`max-h-12 w-auto max-w-[85%] object-contain filter transition-all duration-300 group-hover/card:scale-108 ${sponsor.scale || "scale-100"}`}
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
 

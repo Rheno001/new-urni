@@ -1,26 +1,34 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   BrowserRouter,
   Link,
   Route,
   Routes,
+  useLocation,
   useParams,
 } from "react-router-dom";
 import { Footer } from "./components/landing/Footer/Footer";
 import { Navbar } from "./components/landing/Navbar/Navbar";
 import { AboutPage } from "./AboutPage";
+import { ContactPage } from "./ContactPage";
+import { GalleryPage } from "./GalleryPage";
+import {
+  ProgrammeDetailPage,
+  ProgrammesPage,
+  RiseUpPatriotsSeriesPage,
+} from "./ProgrammesPage";
 import { SponsorCarousel } from "./components/animations/SponsorCarousel";
 import { Reveal, Parallax } from "./components/animations/ScrollReveal";
 import logoImage from "./assets/URNI-logo.png";
 import cursorIcon from "./assets/URNI LOGO - ICON.svg";
-import mapImage from "./assets/map2.png";
-import heroImage from "./assets/donate-hero.png";
-import storyImage from "./assets/story.png";
-import volunteerImage from "./assets/volunteer-hero.png";
-import blogImage from "./assets/blog.jpg";
-import aboutHero1 from "./assets/About-hero-1.png";
-import aboutHero2 from "./assets/About-hero-2.png";
-import aboutHero3 from "./assets/About-hero-3.png";
+import mapImage from "./assets/map2.webp";
+import heroImage from "./assets/donate-hero.webp";
+import storyImage from "./assets/story.webp";
+import volunteerImage from "./assets/volunteer-hero.webp";
+import blogImage from "./assets/blog.webp";
+import aboutHero1 from "./assets/About-hero-1.webp";
+import aboutHero2 from "./assets/About-hero-2.webp";
+import aboutHero3 from "./assets/About-hero-3.webp";
 import heartDecoration from "./assets/heart-decoration.svg";
 import brushStrokeGreen from "./assets/brush-stroke-green.svg";
 import yellowRings from "./assets/yellow-rings.svg";
@@ -28,9 +36,8 @@ import yellowRings from "./assets/yellow-rings.svg";
 const navItems = [
   "Home",
   "About Us",
-  "Programmes",
-  "Impact",
-  "Stories",
+  "What We Do",
+  "Gallery",
   "Contact Us",
 ];
 
@@ -205,84 +212,92 @@ function EventDetailPage() {
 
   if (!event) {
     return (
-      <div className="min-h-screen bg-white px-4 py-10 text-[#333]">
-        <div className="mx-auto max-w-3xl rounded-4xl bg-white/80 p-8 shadow-[0_18px_45px_rgba(1,68,33,0.12)] backdrop-blur-sm">
-          <h1 className="text-3xl font-black text-[#025836]">
-            Event not found
-          </h1>
-          <Link
-            to="/"
-            className="mt-6 inline-flex text-[#025836] underline underline-offset-4"
-          >
-            ← Back to home
-          </Link>
-        </div>
+      <div className="urni-brand-cursor flex min-h-screen flex-col bg-white text-[#333]">
+        <Navbar />
+        <main className="flex flex-1 items-start justify-center px-4 py-10">
+          <div className="mx-auto max-w-3xl rounded-4xl bg-white/80 p-8 shadow-[0_18px_45px_rgba(1,68,33,0.12)] backdrop-blur-sm">
+            <h1 className="text-3xl font-black text-[#025836]">
+              Event not found
+            </h1>
+            <Link
+              to="/"
+              className="mt-6 inline-flex text-[#025836] underline underline-offset-4"
+            >
+              ← Back to home
+            </Link>
+          </div>
+        </main>
+        <Footer />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-white px-4 py-8 text-[#333]">
-      <div className="mx-auto max-w-5xl rounded-4xl bg-white/80 p-4 shadow-[0_18px_45px_rgba(1,68,33,0.12)] backdrop-blur-sm md:p-8">
-        <Link
-          to="/"
-          className="mb-6 inline-flex items-center text-base font-bold text-[#025836]"
-        >
-          ← Back to events
-        </Link>
-
-        <div className="overflow-hidden rounded-3xl border border-[#dfe9e1] bg-[#f8f9fa]">
-          <img
-            src={event.image}
-            alt={event.title}
-            className="h-85 w-full object-cover md:h-105"
-          />
-        </div>
-
-        <div className="mt-8 space-y-6">
-          <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#025836]">
-            Event &amp; Program
-          </p>
-          <h1 className="text-4xl font-black tracking-tighter text-[#0b1511] md:text-5xl">
-            {event.title}
-          </h1>
-          <div className="flex flex-wrap gap-3 text-sm font-bold text-[#2d4d43]">
-            <span className="rounded-full bg-[#e8f6ec] px-3 py-2">
-              {event.date}
-            </span>
-            <span className="rounded-full bg-[#fff4ce] px-3 py-2">
-              {event.time}
-            </span>
-            <span className="rounded-full bg-[#edf7ff] px-3 py-2">
-              {event.location}
-            </span>
-          </div>
-          <p className="max-w-3xl text-lg leading-8 text-[#4b5d58]">
-            {event.description}
-          </p>
-
-          <ul className="space-y-3 text-base text-[#2f4d46]">
-            {event.points.map((point) => (
-              <li key={point} className="flex items-start gap-3">
-                <span
-                  className="mt-1 h-2.5 w-2.5 rounded-full bg-[#f0c419]"
-                  aria-hidden="true"
-                />
-                <span>{point}</span>
-              </li>
-            ))}
-          </ul>
-
-          <a
-            className="inline-flex items-center rounded-full bg-[#025836] px-6 py-3 text-base font-black text-white shadow-[0_12px_24px_rgba(2,88,54,0.2)] transition hover:-translate-y-0.5"
-            href="https://www.unveilingnigeria.ng/donate"
-            target="_blank"
-            rel="noreferrer"
+    <div className="urni-brand-cursor flex min-h-screen flex-col bg-white text-[#333]">
+      <Navbar />
+      <main className="flex-1 px-4 py-8">
+        <div className="mx-auto max-w-5xl rounded-4xl bg-white/80 p-4 shadow-[0_18px_45px_rgba(1,68,33,0.12)] backdrop-blur-sm md:p-8">
+          <Link
+            to="/"
+            className="mb-6 inline-flex items-center text-base font-bold text-[#025836]"
           >
-            Support this event
-          </a>
+            ← Back to events
+          </Link>
+
+          <div className="overflow-hidden rounded-3xl border border-[#dfe9e1] bg-[#f8f9fa]">
+            <img
+              src={event.image}
+              alt={event.title}
+              className="h-85 w-full object-cover md:h-105"
+            />
+          </div>
+
+          <div className="mt-8 space-y-6">
+            <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#025836]">
+              Event &amp; Program
+            </p>
+            <h1 className="text-4xl font-black tracking-tighter text-[#0b1511] md:text-5xl">
+              {event.title}
+            </h1>
+            <div className="flex flex-wrap gap-3 text-sm font-bold text-[#2d4d43]">
+              <span className="rounded-full bg-[#e8f6ec] px-3 py-2">
+                {event.date}
+              </span>
+              <span className="rounded-full bg-[#fff4ce] px-3 py-2">
+                {event.time}
+              </span>
+              <span className="rounded-full bg-[#edf7ff] px-3 py-2">
+                {event.location}
+              </span>
+            </div>
+            <p className="max-w-3xl text-lg leading-8 text-[#4b5d58]">
+              {event.description}
+            </p>
+
+            <ul className="space-y-3 text-base text-[#2f4d46]">
+              {event.points.map((point) => (
+                <li key={point} className="flex items-start gap-3">
+                  <span
+                    className="mt-1 h-2.5 w-2.5 rounded-full bg-[#f0c419]"
+                    aria-hidden="true"
+                  />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+
+            <a
+              className="inline-flex items-center rounded-full bg-[#025836] px-6 py-3 text-base font-black text-white shadow-[0_12px_24px_rgba(2,88,54,0.2)] transition hover:-translate-y-0.5"
+              href="https://www.unveilingnigeria.ng/donate"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Support this event
+            </a>
+          </div>
         </div>
-      </div>
+      </main>
+      <Footer />
     </div>
   );
 }
@@ -290,6 +305,7 @@ function EventDetailPage() {
 function HomePage() {
   const eventTrackRef = useRef<HTMLDivElement | null>(null);
   const [isPaused, setIsPaused] = useState(false);
+  const eventScrollSpeed = 100;
 
   const scrollEvents = (direction: "left" | "right") => {
     if (!eventTrackRef.current) return;
@@ -318,17 +334,25 @@ function HomePage() {
     if (!track || isPaused) return;
 
     let frameId = 0;
+    let lastFrame = 0;
 
-    const animate = () => {
-      if (!track) return;
+    const animate = (timestamp: number) => {
+      const delta = lastFrame
+        ? Math.min(0.05, (timestamp - lastFrame) / 1000)
+        : 0;
+      lastFrame = timestamp;
 
-      const maxScroll = track.scrollWidth - track.clientWidth;
-      if (maxScroll <= 0) return;
+      const firstRepeatedEvent = track.children[events.length] as
+        | HTMLElement
+        | undefined;
+      const loopDistance = firstRepeatedEvent
+        ? firstRepeatedEvent.offsetLeft
+        : 0;
 
-      if (track.scrollLeft >= maxScroll) {
-        track.scrollLeft = 0;
-      } else {
-        track.scrollLeft += 1.2;
+      if (loopDistance > 0) {
+        const nextPosition = track.scrollLeft + eventScrollSpeed * delta;
+        track.scrollLeft =
+          nextPosition >= loopDistance ? nextPosition - loopDistance : nextPosition;
       }
 
       frameId = window.requestAnimationFrame(animate);
@@ -336,10 +360,10 @@ function HomePage() {
 
     frameId = window.requestAnimationFrame(animate);
     return () => window.cancelAnimationFrame(frameId);
-  }, [isPaused]);
+  }, [eventScrollSpeed, isPaused]);
 
   return (
-    <div className="w-full bg-white text-[#333]" style={{ cursor: `url(${cursorIcon}) 8 8, auto` }}>
+    <div className="urni-brand-cursor w-full bg-white text-[#333]" style={{ cursor: `url(${cursorIcon}) 8 8, auto` }}>
       <Navbar
         items={navItems}
         ctaLabel="Volunteer"
@@ -389,6 +413,8 @@ function HomePage() {
                   src={mapImage}
                   alt="Nigeria map illustration"
                   className="w-full object-cover drop-shadow-[0_24px_45px_rgba(2,88,54,0.18)]"
+                  decoding="async"
+                  fetchPriority="high"
                 />
               </div>
             </Reveal>
@@ -434,15 +460,15 @@ function HomePage() {
                 <div className="grid gap-4">
                   <div className="grid gap-4 sm:grid-cols-[1.15fr_0.85fr]">
                     <div className="group overflow-hidden rounded-[32px] bg-[#dfe9e1] shadow-[0_12px_30px_rgba(1,68,33,0.08)]">
-                      <img src={aboutHero1} alt="Children looking through a window" className="h-72 w-full object-cover grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0" />
+                      <img src={aboutHero1} alt="Children looking through a window" loading="lazy" decoding="async" className="h-72 w-full object-cover grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0" />
                     </div>
                     <div className="group overflow-hidden rounded-[32px] bg-[#dfe9e1] shadow-[0_12px_30px_rgba(1,68,33,0.08)]">
-                      <img src={aboutHero2} alt="A child smiling" className="h-72 w-full object-cover grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0" />
+                      <img src={aboutHero2} alt="A child smiling" loading="lazy" decoding="async" className="h-72 w-full object-cover grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0" />
                     </div>
                   </div>
 
                   <div className="group overflow-hidden rounded-[32px] bg-[#dfe9e1] shadow-[0_12px_30px_rgba(1,68,33,0.08)]">
-                    <img src={aboutHero3} alt="Children in a boat" className="h-60 w-full object-cover grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0" />
+                    <img src={aboutHero3} alt="Children in a boat" loading="lazy" decoding="async" className="h-60 w-full object-cover grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0" />
                   </div>
                 </div>
               </div>
@@ -519,6 +545,8 @@ function HomePage() {
               src={storyImage}
               alt="URNI impact story at Wassa IDP camp"
               className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+              loading="lazy"
+              decoding="async"
             />
           </Reveal>
 
@@ -594,6 +622,8 @@ function HomePage() {
                       src={person.image}
                       alt={person.name}
                       className="h-90 w-full object-cover transition duration-700 group-hover:scale-108"
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                   <div className="p-5">
@@ -627,6 +657,8 @@ function HomePage() {
                   src="https://www.unveilingnigeria.ng/storage/app/media/news/RISE%20UP%20PATRIOTS%20CONFERENCE%20NEWS.png"
                   alt="Rise Up Patriots Conference"
                   className="h-65 w-full object-cover transition duration-700 group-hover:scale-108"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div className="p-5">
@@ -702,26 +734,33 @@ function HomePage() {
                   </button>
                 </div>
 
-                <a
+                <Link
                   className="btn-bounce inline-flex items-center rounded-full bg-[#d3f0e4] px-5 py-3 text-sm font-extrabold uppercase tracking-[0.08em] text-[#013c2d] transition hover:bg-white"
-                  href="https://www.unveilingnigeria.ng/contact"
-                  target="_blank"
-                  rel="noreferrer"
+                  to="/contact"
                 >
                   Contact Us Now{" "}
                   <span aria-hidden="true" className="ml-2">
                     →
                   </span>
-                </a>
+                </Link>
               </div>
             </Reveal>
           </div>
 
           <div
             ref={eventTrackRef}
-            className="relative z-10 mx-auto mt-8 flex max-w-7xl gap-5 overflow-x-auto pb-4 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
+            className="relative z-10 mx-auto mt-8 flex max-w-7xl gap-5 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            onPointerEnter={() => setIsPaused(true)}
+            onPointerLeave={() => setIsPaused(false)}
+            onPointerDown={(event) => {
+              if (event.pointerType === "touch") setIsPaused(true);
+            }}
+            onPointerUp={(event) => {
+              if (event.pointerType === "touch") setIsPaused(false);
+            }}
+            onPointerCancel={(event) => {
+              if (event.pointerType === "touch") setIsPaused(false);
+            }}
           >
             {events.concat(events).map((event, index) => (
               <Link
@@ -735,6 +774,8 @@ function HomePage() {
                     src={event.image}
                     alt={event.title}
                     className="h-full w-full object-cover grayscale contrast-125 brightness-[0.8] transition duration-500 group-hover:scale-108 group-hover:grayscale-0"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-[#011d12]/85 via-[#011d12]/20 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-4 md:p-5">
@@ -784,29 +825,36 @@ function HomePage() {
 
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {articles.map((article, index) => (
-              <Reveal key={article.title} direction="up" delay={index * 100}>
+              <Reveal
+                key={article.title}
+                direction="up"
+                delay={index * 100}
+                className="h-full"
+              >
                 <article
-                  className="card-bounce-hover group overflow-hidden rounded-[28px] border border-[#dfe9e1] bg-white shadow-[0_16px_35px_rgba(1,68,33,0.06)] hover:border-[#025836]/40"
+                  className="card-bounce-hover group flex h-[31rem] flex-col overflow-hidden rounded-[28px] border border-[#dfe9e1] bg-white shadow-[0_16px_35px_rgba(1,68,33,0.06)] hover:border-[#025836]/40"
                 >
-                  <div className="overflow-hidden">
+                  <div className="shrink-0 overflow-hidden">
                     <img
                       src={article.image}
                       alt={article.title}
                       className="h-55 w-full object-cover transition duration-700 group-hover:scale-108"
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
-                  <div className="p-5">
+                  <div className="flex flex-1 flex-col p-5">
                     <span className="inline-flex rounded-full bg-[#f1ffef] px-2.5 py-1 text-xs font-black uppercase tracking-[0.12em] text-[#025836]">
                       {article.date}
                     </span>
-                    <h3 className="mt-4 text-xl font-black tracking-[-0.04em] text-[#0b1511] transition-colors duration-300 group-hover:text-[#025836]">
+                    <h3 className="mt-4 line-clamp-3 min-h-[5.25rem] text-xl font-black leading-7 tracking-[-0.04em] text-[#0b1511] transition-colors duration-300 group-hover:text-[#025836]">
                       {article.title}
                     </h3>
                     <p className="mt-3 text-sm font-bold text-[#666]">
                       {article.views} views
                     </p>
                     <a
-                      className="btn-bounce mt-5 inline-flex rounded-full border border-[#dfe9e1] px-4 py-2 text-sm font-extrabold uppercase tracking-[0.08em] text-[#025836] transition hover:border-[#025836] hover:bg-[#f1ffef]"
+                      className="btn-bounce mt-auto inline-flex w-fit rounded-full border border-[#dfe9e1] px-4 py-2 text-sm font-extrabold uppercase tracking-[0.08em] text-[#025836] transition hover:border-[#025836] hover:bg-[#f1ffef]"
                       href={article.link}
                       target="_blank"
                       rel="noreferrer"
@@ -828,21 +876,21 @@ function HomePage() {
         <SponsorCarousel />
       </Reveal>
 
-      <Footer
-        description="We support community-led action, youth empowerment and inclusive development that helps people thrive with dignity."
-        phone="+234 800 000 0000"
-        email="hello@urni.org"
-        organisationName="URNI"
-        quickLinks={["About", "Impact", "Programmes", "Stories"]}
-        programmes={["Education", "Health", "Women & Youth", "Resilience"]}
-        socials={[
-          { label: "Instagram", href: "#" },
-          { label: "LinkedIn", href: "#" },
-          { label: "X", href: "#" },
-        ]}
-      />
+      <Footer />
     </div>
   );
+}
+
+function ScrollToTop() {
+  const { hash, pathname } = useLocation();
+
+  useLayoutEffect(() => {
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }, [hash, pathname]);
+
+  return null;
 }
 
 function App() {
@@ -881,9 +929,21 @@ function App() {
         className={`transition-opacity duration-700 ${isLoading ? "opacity-0" : "opacity-100"}`}
       >
         <BrowserRouter>
+          <ScrollToTop />
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/about-us" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/gallery" element={<GalleryPage />} />
+            <Route path="/programmes" element={<ProgrammesPage />} />
+            <Route
+              path="/programmes/rise-up-patriots"
+              element={<RiseUpPatriotsSeriesPage />}
+            />
+            <Route
+              path="/programmes/:slug"
+              element={<ProgrammeDetailPage />}
+            />
             <Route path="/events/:eventId" element={<EventDetailPage />} />
           </Routes>
         </BrowserRouter>
