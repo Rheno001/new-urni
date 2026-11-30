@@ -12,6 +12,7 @@ import { Navbar } from "./components/landing/Navbar/Navbar";
 import { AboutPage } from "./AboutPage";
 import { ContactPage } from "./ContactPage";
 import { GalleryPage } from "./GalleryPage";
+import { VolunteerPage } from "./VolunteerPage";
 import {
   ProgrammeDetailPage,
   ProgrammesPage,
@@ -367,7 +368,7 @@ function HomePage() {
       <Navbar
         items={navItems}
         ctaLabel="Volunteer"
-        ctaHref="https://www.unveilingnigeria.ng/volunteer"
+        ctaHref="/volunteer"
       />
 
       <main className="mx-auto w-[min(100%,1360px)]">
@@ -935,6 +936,7 @@ function App() {
             <Route path="/about-us" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/gallery" element={<GalleryPage />} />
+            <Route path="/volunteer" element={<VolunteerPage />} />
             <Route path="/programmes" element={<ProgrammesPage />} />
             <Route
               path="/programmes/rise-up-patriots"

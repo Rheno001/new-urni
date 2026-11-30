@@ -9,9 +9,12 @@ import fopSchoolVisit from "./assets/FOP_school_visit.webp";
 import kujeOutreach from "./assets/Kuje-Correctional-Centre.png";
 import noveltyMatchPhoto from "./assets/URNI-Noveltymatch.png";
 import noveltyMatchPoster from "./assets/NOVELTY MATCH.png";
+import noveltyMatchThumbnail from "./assets/NOVELTY-MATCH.png";
 import ntmlFlyer from "./assets/NTML-FLYER.png";
 import ntmlPhoto from "./assets/trupatriot.jpg";
 import digitalSkillsImage from "./assets/About-us-2.jpg";
+import riseUpHeroImage from "./assets/About-hero-3.webp";
+import cameraHeroImage from "./assets/gallery-hero.png";
 import programmesHero from "./assets/projects-hero.png";
 import riseUpOne from "./assets/RISE-UP-1.0.png";
 import riseUpTwo from "./assets/Riseuppatriots.png";
@@ -558,18 +561,13 @@ export function ProgrammesPage() {
       className="urni-brand-cursor w-full overflow-x-clip bg-white text-[#173c2e]"
       style={{ cursor: `url(${cursorIcon}) 8 8, auto` }}
     >
-      <Navbar />
+      <Navbar overlapsHero />
 
       <main>
-        <section className="px-5 pb-12 pt-6 sm:px-8 sm:pb-16 sm:pt-8 lg:px-12 lg:pb-20 lg:pt-10">
-          <div className="mx-auto max-w-[1240px]">
-            <div className="mb-5 flex items-center justify-between gap-4 border-y border-[#e1e9e2] py-3 text-[0.63rem] font-black uppercase tracking-[0.17em] text-[#6b7b70] sm:mb-7 sm:text-xs">
-              <span>URNI / Projects &amp; initiatives</span>
-              <span className="hidden sm:inline">A living archive of our work</span>
-            </div>
-
+        <section className="flex min-h-[100svh] items-center px-5 pb-4 pt-20 sm:min-h-[calc(100svh+1.125rem)] sm:px-8 sm:pb-5 sm:pt-28 lg:px-12">
+          <div className="mx-auto w-full max-w-[1240px]">
             <Reveal direction="up" className="programme-reveal">
-              <div className="relative isolate overflow-hidden rounded-[2rem] bg-[#103d2d] px-5 py-7 text-white shadow-[0_28px_70px_rgba(16,61,45,0.18)] sm:rounded-[2.6rem] sm:px-9 sm:py-10 lg:px-14 lg:py-12">
+              <div className="relative isolate overflow-hidden rounded-[1.75rem] bg-[#103d2d] px-5 py-5 text-white shadow-[0_28px_70px_rgba(16,61,45,0.18)] sm:rounded-[2.3rem] sm:px-9 sm:py-8 lg:px-14 lg:py-9">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute -right-12 top-16 -z-10 select-none text-[14rem] font-black leading-none tracking-[-0.12em] text-white/[0.035] sm:-right-4 sm:top-2 sm:text-[23rem]"
@@ -587,12 +585,12 @@ export function ProgrammesPage() {
                       <span className="h-2 w-2 rounded-full bg-[#f6cf73]" />
                       What we do · URNI field notes
                     </p>
-                    <p className="text-[0.62rem] font-bold uppercase tracking-[0.14em] text-white/55 sm:text-xs">
+                    <p className="hidden text-[0.62rem] font-bold uppercase tracking-[0.14em] text-white/55 sm:block sm:text-xs">
                       Projects + programmes / URNI in action
                     </p>
                   </div>
 
-                  <h1 className="mt-9 max-w-5xl text-[clamp(2.8rem,7.4vw,7rem)] font-black leading-[0.91] tracking-[-0.075em] sm:mt-12">
+                  <h1 className="mt-6 max-w-5xl text-[clamp(2.35rem,6vw,5.4rem)] font-black leading-[0.94] tracking-[-0.075em] sm:mt-8">
                     We believe in Nigeria.
                     <br />
                     <span className="text-[#f6cf73]">
@@ -600,8 +598,8 @@ export function ProgrammesPage() {
                     </span>
                   </h1>
 
-                  <div className="mt-7 flex flex-col gap-6 border-t border-white/15 pt-6 sm:mt-9 sm:flex-row sm:items-end sm:justify-between sm:pt-7">
-                    <p className="max-w-2xl text-sm leading-6 text-white/75 sm:text-base sm:leading-7">
+                  <div className="mt-5 flex flex-col gap-4 border-t border-white/15 pt-5 sm:mt-6 sm:flex-row sm:items-end sm:justify-between sm:pt-6">
+                    <p className="max-w-2xl text-sm leading-5 text-white/75 sm:text-base sm:leading-6">
                       A collection of work in patriotism, culture, sport,
                       education, and community action—each project turning
                       shared belief into something people can take part in.
@@ -614,14 +612,14 @@ export function ProgrammesPage() {
                     </a>
                   </div>
 
-                  <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:grid-cols-3 sm:gap-4">
+                  <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-7 sm:grid-cols-3 sm:gap-4">
                     <Link
                       to="/programmes/rise-up-patriots-2"
-                      className="group relative col-span-2 h-36 overflow-hidden rounded-[1.35rem] border border-white/10 bg-[#0b6749] sm:col-span-1 sm:h-48"
+                      className="group relative col-span-2 h-24 overflow-hidden rounded-[1.15rem] border border-white/10 bg-[#0b6749] sm:col-span-1 sm:h-36"
                     >
                       <img
-                        src={riseUpTwo}
-                        alt="Rise Up Patriots conference participants"
+                        src={riseUpHeroImage}
+                        alt="URNI representatives and community members at an event"
                         className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#061f17]/80 via-transparent to-transparent" />
@@ -632,11 +630,11 @@ export function ProgrammesPage() {
                     </Link>
                     <Link
                       to="/programmes/urni-novelty-match"
-                      className="group relative h-36 overflow-hidden rounded-[1.35rem] border border-white/10 bg-[#0b6749] sm:h-48"
+                      className="group relative h-24 overflow-hidden rounded-[1.15rem] border border-white/10 bg-[#0b6749] sm:h-36"
                     >
                       <img
-                        src={noveltyMatchPhoto}
-                        alt="Players at the URNI Novelty Match"
+                        src={noveltyMatchThumbnail}
+                        alt="URNI Novelty Match event poster"
                         className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#061f17]/80 via-transparent to-transparent" />
@@ -647,11 +645,11 @@ export function ProgrammesPage() {
                     </Link>
                     <Link
                       to="/programmes/nigeria-through-my-lens"
-                      className="group relative hidden h-48 overflow-hidden rounded-[1.35rem] border border-white/10 bg-[#0b6749] sm:block"
+                      className="group relative hidden h-36 overflow-hidden rounded-[1.15rem] border border-white/10 bg-[#0b6749] sm:block"
                     >
                       <img
-                        src={ntmlPhoto}
-                        alt="A photograph from Nigeria Through My Lens"
+                        src={cameraHeroImage}
+                        alt="Camera lens representing Nigeria Through My Lens"
                         className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#061f17]/80 via-transparent to-transparent" />
@@ -669,22 +667,22 @@ export function ProgrammesPage() {
 
         <section
           id="programmes"
-          className="scroll-mt-28 bg-white px-5 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:px-12 lg:pb-24"
+          className="scroll-mt-28 bg-[#f7f9f5] px-5 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:px-12 lg:pb-24"
         >
           <div className="mx-auto max-w-[1240px]">
             <Reveal
               direction="up"
-              className="programme-reveal mb-8 flex flex-col gap-5 border-b border-[#e2e9e1] pb-7 md:mb-10 md:flex-row md:items-end md:justify-between"
+              className="programme-reveal mb-8 flex flex-col items-center gap-5 border-b border-[#e2e9e1] pb-7 text-center md:mb-10"
             >
               <div>
                 <p className="text-xs font-black uppercase tracking-[0.17em] text-[#987222]">
                   01 / What We Do
                 </p>
-                <h2 className="mt-3 max-w-2xl text-4xl font-black leading-[1.02] tracking-[-0.06em] text-[#123b2b] sm:text-5xl">
+                <h2 className="mt-3 max-w-4xl text-4xl font-black leading-[1.02] tracking-[-0.06em] text-[#123b2b] sm:text-5xl">
                   Patriotism, action, and national unity.
                 </h2>
               </div>
-              <p className="max-w-lg text-sm leading-6 text-[#64756a] sm:text-base sm:leading-7 md:text-right">
+              <p className="max-w-lg text-center text-sm leading-6 text-[#64756a] sm:text-base sm:leading-7">
                 Explore the three Rise Up Patriots editions and the URNI
                 Novelty Match.
               </p>
@@ -704,22 +702,22 @@ export function ProgrammesPage() {
 
         <section
           id="projects"
-          className="scroll-mt-28 border-t border-[#e8ede7] bg-white px-5 pb-20 pt-14 sm:px-8 sm:pb-24 sm:pt-18 lg:px-12 lg:pb-28"
+          className="scroll-mt-28 border-t border-[#e8ede7] bg-[#fbf9f3] px-5 pb-20 pt-14 sm:px-8 sm:pb-24 sm:pt-18 lg:px-12 lg:pb-28"
         >
           <div className="mx-auto max-w-[1240px]">
             <Reveal
               direction="up"
-              className="programme-reveal mb-8 flex flex-col gap-5 md:mb-10 md:flex-row md:items-end md:justify-between"
+              className="programme-reveal mb-8 flex flex-col items-center gap-5 text-center md:mb-10"
             >
               <div>
                 <p className="text-xs font-black uppercase tracking-[0.17em] text-[#987222]">
                   02 / Individual projects
                 </p>
-                <h2 className="mt-3 max-w-2xl text-4xl font-black leading-[1.02] tracking-[-0.06em] text-[#123b2b] sm:text-5xl">
+                <h2 className="mt-3 max-w-4xl text-4xl font-black leading-[1.02] tracking-[-0.06em] text-[#123b2b] sm:text-5xl">
                   Focused actions. Visible moments.
                 </h2>
               </div>
-              <p className="max-w-lg text-sm leading-6 text-[#64756a] sm:text-base sm:leading-7 md:text-right">
+              <p className="max-w-lg text-center text-sm leading-6 text-[#64756a] sm:text-base sm:leading-7">
                 Explore specific events and campaigns, with their own stories,
                 dates, venues, photographs, and video where available.
               </p>
@@ -775,14 +773,12 @@ export function ProgrammesPage() {
                 building a more connected future for Nigeria.
               </p>
             </div>
-            <a
-              href="https://www.unveilingnigeria.ng/volunteer"
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              to="/volunteer"
               className="inline-flex w-fit shrink-0 items-center gap-3 rounded-full bg-[#f4ca67] px-6 py-3.5 text-sm font-extrabold text-[#173c2e] transition hover:bg-white"
             >
               Join the volunteer network <span aria-hidden="true">↗</span>
-            </a>
+            </Link>
           </Reveal>
         </section>
       </main>

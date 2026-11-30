@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Footer } from "./components/landing/Footer/Footer";
 import { Navbar } from "./components/landing/Navbar/Navbar";
 import { Reveal } from "./components/animations/ScrollReveal";
+import { CommunityGallerySection } from "./components/landing/CommunityGallerySection";
+import cursorIcon from "./assets/URNI LOGO - ICON.svg";
 import {
   defaultGalleryMoments,
   type CommunityGalleryMoment,
@@ -13,7 +15,6 @@ import kujeOutreach from "./assets/Kuje-Correctional-Centre.png";
 import aboutHero1 from "./assets/About-hero-1.webp";
 import aboutHero2 from "./assets/About-hero-2.webp";
 import aboutHero3 from "./assets/About-hero-3.webp";
-import aboutStory from "./assets/About-us-2.jpg";
 import wasSsaVisit from "./assets/Visit to WASSSA camp.png";
 
 type GalleryCategory =
@@ -91,18 +92,6 @@ const conferencePhotos: GalleryPhoto[] = defaultGalleryMoments.map((moment) => (
 }));
 
 const galleryPhotos = [...localPhotos, ...conferencePhotos];
-const heroSlides: GalleryPhoto[] = [
-  {
-    src: aboutStory,
-    fullSrc: aboutStory,
-    alt: "Schoolchildren holding books during an education outreach",
-    caption: "Learning opens new possibilities",
-    category: "Community Outreach",
-  },
-  localPhotos[0],
-  localPhotos[6],
-  localPhotos[7],
-];
 const filters = [
   "All moments",
   "Rise Up Patriots",
@@ -118,15 +107,7 @@ export function GalleryPage() {
   const [activeFilter, setActiveFilter] = useState<GalleryFilter>("All moments");
   const [visibleCount, setVisibleCount] = useState(INITIAL_PHOTO_COUNT);
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryPhoto | null>(null);
-  const [activeHeroSlide, setActiveHeroSlide] = useState(0);
-  const [isHeroPlaying, setIsHeroPlaying] = useState(true);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const heroSlide = heroSlides[activeHeroSlide];
 
   const filteredPhotos = useMemo(
     () =>
@@ -138,29 +119,6 @@ export function GalleryPage() {
   const selectedPhotoIndex = selectedPhoto
     ? filteredPhotos.findIndex((photo) => photo === selectedPhoto)
     : -1;
-
-  useEffect(() => {
-    const motionPreference = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    );
-    const updatePreference = () =>
-      setPrefersReducedMotion(motionPreference.matches);
-
-    updatePreference();
-    motionPreference.addEventListener("change", updatePreference);
-    return () =>
-      motionPreference.removeEventListener("change", updatePreference);
-  }, []);
-
-  useEffect(() => {
-    if (!isHeroPlaying || prefersReducedMotion) return;
-
-    const intervalId = window.setInterval(() => {
-      setActiveHeroSlide((index) => (index + 1) % heroSlides.length);
-    }, 6500);
-
-    return () => window.clearInterval(intervalId);
-  }, [isHeroPlaying, prefersReducedMotion]);
 
   useEffect(() => {
     if (!selectedPhoto) return;
@@ -206,147 +164,27 @@ export function GalleryPage() {
   };
 
   return (
-    <div className="urni-brand-cursor w-full overflow-x-clip bg-white text-[#333]">
+    <div
+      className="urni-brand-cursor w-full overflow-x-clip bg-white text-[#333]"
+      style={{ cursor: `url(${cursorIcon}) 8 8, auto` }}
+    >
       <Navbar overlapsHero />
 
       <main>
-        <section
-          aria-labelledby="gallery-hero-heading"
-          className="relative isolate min-h-[100svh] overflow-hidden bg-[#102e25] text-white"
-        >
-          <div
-            className="absolute inset-0"
-            role="group"
-            aria-roledescription="carousel"
-            aria-label="URNI gallery highlights"
-          >
-            {heroSlides.map((slide, index) => (
-              <img
-                key={slide.src}
-                src={slide.src}
-                alt={index === activeHeroSlide ? slide.alt : ""}
-                aria-hidden={index !== activeHeroSlide}
-                loading={index === 0 ? "eager" : "lazy"}
-                decoding="async"
-                className={`absolute inset-0 h-full w-full object-cover ${
-                  index === activeHeroSlide
-                    ? "scale-100 opacity-100"
-                    : "scale-[1.04] opacity-0"
-                }`}
-                style={{
-                  transition: prefersReducedMotion
-                    ? "none"
-                    : "opacity 1000ms ease-in-out, transform 7000ms ease-out",
-                }}
-              />
-            ))}
-          </div>
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#081d16]/90 via-[#081d16]/55 to-[#081d16]/10"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#081d16]/90 via-transparent to-[#081d16]/20"
-          />
-          <div className="relative mx-auto flex min-h-[100svh] max-w-[1440px] flex-col justify-end px-5 pb-10 pt-36 sm:px-8 sm:pb-12 lg:px-12 lg:pb-14">
-            <Reveal direction="up" duration={800} className="max-w-3xl">
-              <p
-                className="text-xs font-black uppercase tracking-[0.2em] text-[#f3ca69] sm:text-sm"
-              >
-                {heroSlide.category} · URNI photo journal
-              </p>
-              <h1
-                id="gallery-hero-heading"
-                className="mt-4 text-[clamp(3rem,7vw,6.5rem)] font-black leading-[0.92] tracking-[-0.075em] text-white"
-              >
-                Our story,
-                <span className="block text-[#f3ca69]">in every frame.</span>
-              </h1>
-              <p className="mt-5 max-w-2xl text-base leading-7 text-white/85 sm:text-lg sm:leading-8">
-                From community visits to moments of shared pride, see the
-                people and purpose behind URNI&apos;s work.
-              </p>
-              <div className="mt-7 flex flex-wrap items-center gap-5">
-                <a
-                  href="#gallery-photos"
-                  className="inline-flex items-center gap-3 rounded-full bg-[#f3ca69] px-6 py-3.5 text-sm font-black text-[#102e25] transition hover:-translate-y-0.5 hover:bg-white"
-                >
-                  Explore the gallery
-                  <span aria-hidden="true">↓</span>
-                </a>
-                <p className="text-sm font-bold text-white/75">
-                  <span className="text-white">{galleryPhotos.length}</span>{" "}
-                  photographs
-                </p>
-              </div>
-            </Reveal>
-
-            <div className="mt-9 flex flex-wrap items-center justify-between gap-5 border-t border-white/25 pt-5">
-              <p className="text-sm font-bold text-white">
-                {heroSlide.caption}
-                <span className="ml-3 text-white/65">
-                  {String(activeHeroSlide + 1).padStart(2, "0")} /{" "}
-                  {String(heroSlides.length).padStart(2, "0")}
-                </span>
-              </p>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  aria-label="Previous slide"
-                  onClick={() =>
-                    setActiveHeroSlide(
-                      (index) =>
-                        (index - 1 + heroSlides.length) % heroSlides.length,
-                    )
-                  }
-                  className="grid h-10 w-10 place-items-center rounded-full border border-white/35 text-xl text-white transition hover:border-[#f3ca69] hover:bg-[#f3ca69] hover:text-[#102e25]"
-                >
-                  ‹
-                </button>
-                {heroSlides.map((slide, index) => (
-                  <button
-                    key={slide.src}
-                    type="button"
-                    aria-label={`Show slide ${index + 1}: ${slide.caption}`}
-                    aria-current={index === activeHeroSlide ? "true" : undefined}
-                    onClick={() => setActiveHeroSlide(index)}
-                    className={`h-2.5 rounded-full transition-all duration-300 ${
-                      index === activeHeroSlide
-                        ? "w-8 bg-[#f3ca69]"
-                        : "w-2.5 bg-white/55 hover:bg-white"
-                    }`}
-                  />
-                ))}
-                <button
-                  type="button"
-                  aria-label="Next slide"
-                  onClick={() =>
-                    setActiveHeroSlide((index) => (index + 1) % heroSlides.length)
-                  }
-                  className="grid h-10 w-10 place-items-center rounded-full border border-white/35 text-xl text-white transition hover:border-[#f3ca69] hover:bg-[#f3ca69] hover:text-[#102e25]"
-                >
-                  ›
-                </button>
-                {!prefersReducedMotion && (
-                  <button
-                    type="button"
-                    aria-label={
-                      isHeroPlaying
-                        ? "Pause photo slideshow"
-                        : "Play photo slideshow"
-                    }
-                    aria-pressed={!isHeroPlaying}
-                    onClick={() => setIsHeroPlaying((playing) => !playing)}
-                    className="ml-2 grid h-10 w-10 place-items-center rounded-full border border-white/35 text-sm text-white transition hover:border-[#f3ca69] hover:bg-[#f3ca69] hover:text-[#102e25]"
-                  >
-                    {isHeroPlaying ? "Ⅱ" : "▶"}
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
-        </section>
+        <CommunityGallerySection
+          asHero
+          exploreHref="#gallery-photos"
+          moments={galleryPhotos}
+          eyebrow="URNI · PHOTO JOURNAL"
+          title={
+            <>
+              Our story.
+              <br />
+              <span className="text-[#0b6749]">In every frame.</span>
+            </>
+          }
+          description="From community visits to moments of shared pride, see the people and purpose behind URNI’s work."
+        />
 
         <section
           aria-labelledby="gallery-heading"

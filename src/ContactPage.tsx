@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { lazy, Suspense, useState, type FormEvent } from "react";
 import { Footer } from "./components/landing/Footer/Footer";
 import { Navbar } from "./components/landing/Navbar/Navbar";
 import { Reveal } from "./components/animations/ScrollReveal";
@@ -9,6 +9,36 @@ import {
   PhoneIcon,
 } from "./components/landing/shared/icons";
 import cursorIcon from "./assets/URNI LOGO - ICON.svg";
+import type { ContactOfficeLocation } from "./components/landing/ContactLocationsMap";
+
+type OfficeLocation = ContactOfficeLocation & { directionsUrl: string };
+
+const ContactLocationsMap = lazy(async () => {
+  const { ContactLocationsMap: Map } = await import(
+    "./components/landing/ContactLocationsMap"
+  );
+  return { default: Map };
+});
+
+const officeLocations: OfficeLocation[] = [
+  {
+    name: "Area 11 · Garki",
+    address: "Suite F2 Melita Plaza, Area 11, Garki, Abuja, FCT, Nigeria",
+    latitude: 9.0405955,
+    longitude: 7.5040407,
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Suite%20F2%20Melita%20Plaza%2C%20Area%2011%2C%20Garki%2C%20Abuja",
+  },
+  {
+    name: "Lux Mundi Estate · Lugbe",
+    address:
+      "Plot 3727, Off Airport Road, Lugbe, Abuja, FCT, Nigeria",
+    latitude: 8.9910376,
+    longitude: 7.3574905,
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Lux%20Mundi%20Estate%2C%20Plot%203727%20Lugbe%2C%20Off%20Airport%20Road%2C%20Abuja",
+  },
+];
 
 const contactMethods = [
   {
@@ -29,18 +59,10 @@ const contactMethods = [
   },
   {
     label: "Our offices",
-    entries: [
-      {
-        value:
-          "Suite F2 Melita Plaza, Area 11,\nGarki, Abuja. FCT, Nigeria",
-        href: undefined,
-      },
-      {
-        value:
-          "Lux Mundi Estate, Plot 3727 Lugbe,\nOff Airport Road, Abuja. FCT, Nigeria",
-        href: undefined,
-      },
-    ],
+    entries: officeLocations.map(({ address, directionsUrl }) => ({
+      value: address,
+      href: directionsUrl,
+    })),
     icon: <MapPinIcon className="h-5 w-5" />,
   },
 ];
@@ -86,63 +108,96 @@ export function ContactPage() {
       className="urni-brand-cursor min-h-screen w-full overflow-x-clip bg-white text-[#173c2e]"
       style={{ cursor: `url(${cursorIcon}) 8 8, auto` }}
     >
-      <Navbar items={navItems} />
+      <Navbar items={navItems} overlapsHero />
 
       <main>
-        <section className="relative overflow-hidden bg-[#f6f8f4] text-[#173c2e]">
-          <div className="mx-auto grid min-h-[calc(100svh-6rem)] max-w-[1440px] items-center gap-12 px-6 py-16 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-16 xl:px-20">
-            <Reveal direction="left" duration={800} className="relative z-10">
-              <p className="text-xs font-black uppercase tracking-[0.2em] text-[#987222] sm:text-sm">
+        <section className="relative isolate min-h-[100svh] overflow-hidden bg-[#e8ece8] text-white sm:min-h-[calc(100svh+1.125rem)]">
+          <Suspense
+            fallback={
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-[#e8ece8]"
+              />
+            }
+          >
+            <ContactLocationsMap offices={officeLocations} />
+          </Suspense>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#071c14]/70 via-[#071c14]/15 to-[#071c14]/60"
+          />
+
+          <div className="pointer-events-none relative mx-auto flex min-h-[100svh] max-w-[1440px] flex-col justify-between gap-10 px-5 pb-8 pt-32 sm:min-h-[calc(100svh+1.125rem)] sm:px-8 sm:pb-10 sm:pt-40 lg:px-14">
+            <Reveal direction="left" duration={800} className="max-w-2xl">
+              <p className="text-xs font-black uppercase tracking-[0.2em] text-[#f4ca67] sm:text-sm">
                 Contact · URNI
               </p>
-              <h1 className="mt-5 max-w-2xl text-[clamp(3rem,7vw,6.5rem)] font-black leading-[0.94] tracking-[-0.065em]">
-                Let’s start a conversation.
+              <h1 className="mt-4 text-[clamp(2.8rem,7vw,5.75rem)] font-black leading-[0.95] tracking-[-0.065em] drop-shadow-[0_2px_18px_rgba(0,0,0,0.35)]">
+                Find us in Abuja.
               </h1>
-              <p className="mt-6 max-w-xl text-base leading-7 text-[#64756a] sm:text-lg sm:leading-8">
-                For programme enquiries, partnerships, media, or
-                volunteering, reach our team in Abuja.
+              <p className="mt-4 max-w-xl text-sm leading-6 text-white/90 drop-shadow sm:text-base sm:leading-7">
+                Visit either of our offices, or get in touch with the URNI team.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-5">
+              <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
-                  href="mailto:info@unveilingnigeria.ng"
-                  className="group inline-flex items-center gap-3 rounded-full bg-[#0b6749] px-6 py-4 text-sm font-bold text-white transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-[#173c2e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0b6749]"
+                  href="#contact-form"
+                  className="pointer-events-auto group inline-flex items-center gap-3 rounded-full bg-[#f4ca67] px-5 py-3 text-sm font-extrabold text-[#173c2e] shadow-lg transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
-                  Send an enquiry
+                  Contact our team
                   <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
                 <a
                   href="tel:08177640051"
-                  className="text-sm font-bold text-[#173c2e] underline decoration-[#0b6749]/40 underline-offset-4 transition-colors hover:text-[#987222] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0b6749]"
+                  className="pointer-events-auto rounded-full border border-white/60 bg-[#102e25]/30 px-5 py-3 text-sm font-bold text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-[#173c2e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
                   Call 081 7764 0051
                 </a>
               </div>
-            </Reveal>
+              </Reveal>
 
-            <div className="contact-hello-art relative mx-auto grid aspect-square w-full max-w-[520px] place-items-center">
-              <div
-                aria-hidden="true"
-                className="contact-hello-orbit absolute inset-[8%] rounded-full border border-[#0b6749]/15"
-              />
-              <div
-                aria-hidden="true"
-                className="contact-hello-orbit contact-hello-orbit-delayed absolute inset-[18%] rounded-full border border-dashed border-[#d6b85f]/50"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-[27%] rounded-full bg-[#e8efe7]"
-              />
-              <p className="relative z-10 -rotate-6 font-serif text-[clamp(5rem,14vw,10rem)] italic leading-none tracking-[-0.09em] text-[#0b6749]">
-                hello<span className="text-[#d6b85f]">.</span>
-              </p>
-              <span
-                aria-hidden="true"
-                className="contact-hello-dot absolute right-[17%] top-[24%] h-5 w-5 rounded-full bg-[#d6b85f] shadow-[0_0_0_10px_rgba(214,184,95,0.12)]"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute bottom-[18%] left-[20%] h-3 w-3 rounded-full bg-[#0b6749]/35"
-              />
+            <div
+              aria-label="URNI office locations"
+              className="grid gap-3 sm:grid-cols-2 sm:gap-4"
+            >
+              {officeLocations.map((office, index) => (
+                <Reveal
+                  key={office.name}
+                  direction="up"
+                  delay={index * 120}
+                  className="h-full"
+                >
+                  <a
+                    href={office.directionsUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="pointer-events-auto group flex h-full items-start gap-3 rounded-2xl border border-white/70 bg-white/95 p-4 text-[#173c2e] shadow-[0_14px_40px_rgba(9,34,24,0.2)] backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f4ca67] sm:p-5"
+                  >
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#e8f1e8] text-[#0b6749]">
+                      <MapPinIcon className="h-5 w-5" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-[0.65rem] font-black uppercase tracking-[0.14em] text-[#987222]">
+                        Office 0{index + 1}
+                      </span>
+                      <span className="mt-1 block text-sm font-extrabold leading-5">
+                        {office.name}
+                      </span>
+                      <span className="mt-1 block text-xs leading-5 text-[#64756a] sm:text-sm">
+                        {office.address}
+                      </span>
+                      <span className="mt-2 inline-flex items-center gap-1 text-xs font-extrabold text-[#0b6749]">
+                        Get directions
+                        <span
+                          aria-hidden="true"
+                          className="transition-transform group-hover:translate-x-1"
+                        >
+                          ↗
+                        </span>
+                      </span>
+                    </span>
+                  </a>
+                </Reveal>
+              ))}
             </div>
           </div>
         </section>

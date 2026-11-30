@@ -9,6 +9,7 @@ const navLinks: Record<string, string> = {
   'What We Do': '/programmes',
   Gallery: '/gallery',
   'Contact Us': '/contact',
+  Volunteer: '/volunteer',
   'Who We Are': '/about-us#who-we-are',
   'Mission/Vision': '/about-us#mission',
   Leadership: '/about-us#leadership-section',
@@ -25,7 +26,7 @@ type NavbarProps = {
 export function Navbar({
   items = ['Home', 'About Us', 'What We Do', 'Gallery', 'Contact Us'],
   ctaLabel = 'Volunteer',
-  ctaHref = 'https://www.unveilingnigeria.ng/volunteer',
+  ctaHref = '/volunteer',
   overlapsHero = false,
 }: NavbarProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -52,9 +53,9 @@ export function Navbar({
       </nav>
 
       <div className="hidden items-center justify-end gap-2.5 lg:flex">
-        <a href={ctaHref} className="btn-bounce inline-flex items-center justify-center rounded-full bg-linear-to-b from-[#ffd700] to-[#e0b700] px-5 py-2 text-[0.75rem] font-black uppercase tracking-wider text-[#014421] shadow-[0_4px_14px_rgba(255,215,0,0.35)] transition-all sm:px-6 sm:text-sm">
+        <Link to={ctaHref} className="btn-bounce inline-flex items-center justify-center rounded-full bg-linear-to-b from-[#ffd700] to-[#e0b700] px-5 py-2 text-[0.75rem] font-black uppercase tracking-wider text-[#014421] shadow-[0_4px_14px_rgba(255,215,0,0.35)] transition-all sm:px-6 sm:text-sm">
           {ctaLabel}
-        </a>
+        </Link>
       </div>
 
       <button
@@ -78,9 +79,9 @@ export function Navbar({
                 </Link>
               )
             })}
-            <a href={ctaHref} className="mt-2 inline-flex items-center justify-center rounded-full bg-linear-to-b from-[#ffd700] to-[#e0b700] px-4 py-2.5 text-sm font-black text-[#014421] shadow-[inset_0_-2px_0_rgba(0,0,0,0.08)]">
+            <Link to={ctaHref} onClick={() => setIsMenuOpen(false)} className="mt-2 inline-flex items-center justify-center rounded-full bg-linear-to-b from-[#ffd700] to-[#e0b700] px-4 py-2.5 text-sm font-black text-[#014421] shadow-[inset_0_-2px_0_rgba(0,0,0,0.08)]">
               {ctaLabel}
-            </a>
+            </Link>
           </nav>
         </div>
       )}

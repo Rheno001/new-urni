@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Footer } from "./components/landing/Footer/Footer";
 import { Navbar } from "./components/landing/Navbar/Navbar";
 import { Reveal } from "./components/animations/ScrollReveal";
@@ -166,7 +167,7 @@ export function AboutPage() {
       <Navbar overlapsHero />
 
       <main>
-        <section id="about-hero" className="relative isolate h-[100svh] min-h-[560px] overflow-hidden bg-[#102e25]">
+        <section id="about-hero" className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#102e25] sm:min-h-[calc(100svh+1.125rem)]">
           {heroVideoPlaying && (
             <iframe
               title="Rise Up Patriots Conference 3.0 — URNI event video"
@@ -194,7 +195,7 @@ export function AboutPage() {
             aria-hidden="true"
             className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#061810]/70 via-[#061810]/25 to-transparent"
           />
-          <div className="relative mx-auto flex h-full max-w-[1360px] items-center px-5 pb-14 pt-12 sm:px-8 lg:px-12">
+          <div className="relative mx-auto flex w-full max-w-[1360px] items-center px-5 pb-14 pt-12 sm:px-8 lg:px-12">
             <Reveal
               direction="left"
               duration={900}
@@ -421,14 +422,12 @@ export function AboutPage() {
                   Join us in sharing a fuller picture of Nigeria and building
                   national pride through community.
                 </p>
-                <a
-                  href="https://www.unveilingnigeria.ng/volunteer"
-                  target="_blank"
-                  rel="noreferrer"
+                <Link
+                  to="/volunteer"
                   className="btn-bounce mt-7 inline-flex items-center gap-3 rounded-full bg-[#f2bf4b] px-6 py-3.5 text-sm font-black text-[#173d30]"
                 >
                   Become a volunteer <span aria-hidden="true">→</span>
-                </a>
+                </Link>
               </Reveal>
 
               <Reveal direction="right" delay={100} className="relative min-h-[320px] bg-[#ecece7] sm:min-h-[380px]">

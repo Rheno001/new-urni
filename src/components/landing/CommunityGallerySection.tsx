@@ -3,6 +3,7 @@ import {
   useRef,
   useState,
   type PointerEvent as ReactPointerEvent,
+  type ReactNode,
 } from "react";
 import {
   defaultGalleryMoments,
@@ -83,8 +84,10 @@ const createGalleryFlight = (): GalleryFlight => ({
 interface CommunityGallerySectionProps {
   moments?: CommunityGalleryMoment[];
   eyebrow?: string;
-  title?: string;
+  title?: ReactNode;
   description?: string;
+  asHero?: boolean;
+  exploreHref?: string;
 }
 
 export function CommunityGallerySection({
@@ -92,6 +95,8 @@ export function CommunityGallerySection({
   eyebrow = "URNI · IN OUR COMMUNITIES",
   title,
   description,
+  asHero = false,
+  exploreHref,
 }: CommunityGallerySectionProps) {
   const [isPaused, setIsPaused] = useState(false);
   const [selectedMoment, setSelectedMoment] =
@@ -106,6 +111,7 @@ export function CommunityGallerySection({
   const flightRef = useRef<GalleryFlight>(createGalleryFlight());
   const dragRef = useRef<GalleryDrag | null>(null);
   const skipClickRef = useRef(false);
+  const HeadingTag = asHero ? "h1" : "h2";
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -532,7 +538,7 @@ export function CommunityGallerySection({
   return (
     <section
       aria-labelledby="community-gallery-title"
-      className="community-gallery-section relative isolate overflow-hidden bg-[#f8f9f8] px-5 text-[#173c2e] sm:px-8 lg:px-12"
+      className={`community-gallery-section relative isolate overflow-hidden bg-[#f8f9f8] px-5 text-[#173c2e] sm:px-8 lg:px-12${asHero ? " community-gallery-section--hero" : ""}`}
     >
       <div className="community-gallery-stage relative mx-auto max-w-[1600px]">
         <div
@@ -542,9 +548,9 @@ export function CommunityGallerySection({
           <p className="text-xs font-black uppercase tracking-[0.2em] text-[#987222]">
             {eyebrow}
           </p>
-          <h2
+          <HeadingTag
             id="community-gallery-title"
-            className="mt-5 text-[clamp(2.35rem,4.2vw,4rem)] font-black leading-[0.96] tracking-[-0.065em] text-[#151a18]"
+            className={`mt-5 ${asHero ? "text-[clamp(2.8rem,7vw,5.75rem)]" : "text-[clamp(2.35rem,4.2vw,4rem)]"} font-black leading-[0.96] tracking-[-0.065em] text-[#151a18]`}
           >
             {title ?? (
               <>
@@ -553,7 +559,7 @@ export function CommunityGallerySection({
                 Stronger communities.
               </>
             )}
-          </h2>
+          </HeadingTag>
 
           {description && (
             <p className="mt-4 text-sm leading-6 text-[#5f6675]">
@@ -562,6 +568,15 @@ export function CommunityGallerySection({
           )}
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+            {exploreHref && (
+              <a
+                href={exploreHref}
+                className="inline-flex items-center gap-2 rounded-full bg-[#0b6749] px-5 py-2.5 text-sm font-extrabold text-white shadow-[0_8px_24px_rgba(23,60,46,0.12)] transition hover:-translate-y-0.5 hover:bg-[#084f39] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0b6749]"
+              >
+                Browse all photos
+                <span aria-hidden="true">↓</span>
+              </a>
+            )}
             <button
               type="button"
               aria-pressed={isPaused}

@@ -41,12 +41,26 @@ const programmePaths: Record<string, string> = {
   'Contact Us': '/contact',
 }
 
+const quickLinkPaths: Record<string, string> = {
+  Home: '/',
+  About: '/about-us',
+  'About Us': '/about-us',
+  'What We Do': '/programmes',
+  Programmes: '/programmes',
+  Gallery: '/gallery',
+  Volunteer: '/volunteer',
+  Contact: '/contact',
+  'Contact Us': '/contact',
+  Impact: '/programmes#projects',
+  Stories: '/programmes#projects',
+}
+
 export function Footer({
   description = 'We support community-led action, youth empowerment and inclusive development that helps people thrive with dignity.',
   phone = '08177640051, 09155558929',
   email = 'info@unveilingnigeria.ng',
   location = 'Abuja, FCT, Nigeria',
-  quickLinks = ['About', 'Impact', 'Programmes', 'Stories'],
+  quickLinks = ['Home', 'About', 'What We Do', 'Gallery', 'Volunteer', 'Contact'],
   programmes = ['Education', 'Health', 'Women & Youth', 'Resilience'],
   socials = [
     { label: 'Instagram', href: '#' },
@@ -102,11 +116,7 @@ export function Footer({
               <ul className="m-0 flex list-none flex-col gap-3 p-0">
                 {quickLinks.map((item) => (
                   <li key={item}>
-                    {item === 'About' || item === 'Programmes' ? (
-                      <Link to={item === 'About' ? '/about-us' : '/programmes'} className="inline-flex items-center gap-2 text-white/80 transition hover:text-white">{item}</Link>
-                    ) : (
-                      <Link to={programmePaths[item] ?? '/programmes#projects'} className="inline-flex items-center gap-2 text-white/80 transition hover:text-white">{item}</Link>
-                    )}
+                    <Link to={quickLinkPaths[item] ?? programmePaths[item] ?? '/programmes#projects'} className="inline-flex items-center gap-2 text-white/80 transition hover:text-white">{item}</Link>
                   </li>
                 ))}
               </ul>
