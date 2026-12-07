@@ -3,7 +3,6 @@ import { Footer } from "./components/landing/Footer/Footer";
 import { Navbar } from "./components/landing/Navbar/Navbar";
 import { Reveal } from "./components/animations/ScrollReveal";
 import { CommunityGallerySection } from "./components/landing/CommunityGallerySection";
-import cursorIcon from "./assets/URNI LOGO - ICON.svg";
 import {
   defaultGalleryMoments,
   type CommunityGalleryMoment,
@@ -164,10 +163,7 @@ export function GalleryPage() {
   };
 
   return (
-    <div
-      className="urni-brand-cursor w-full overflow-x-clip bg-white text-[#333]"
-      style={{ cursor: `url(${cursorIcon}) 8 8, auto` }}
-    >
+    <div className="w-full overflow-x-clip bg-white text-[#333]">
       <Navbar overlapsHero />
 
       <main>

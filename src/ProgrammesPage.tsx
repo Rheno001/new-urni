@@ -4,7 +4,6 @@ import { Footer } from "./components/landing/Footer/Footer";
 import { Navbar } from "./components/landing/Navbar/Navbar";
 import { Reveal } from "./components/animations/ScrollReveal";
 import { CommunityGallerySection } from "./components/landing/CommunityGallerySection";
-import cursorIcon from "./assets/URNI LOGO - ICON.svg";
 import fopSchoolVisit from "./assets/FOP_school_visit.webp";
 import kujeOutreach from "./assets/Kuje-Correctional-Centre.png";
 import noveltyMatchPhoto from "./assets/URNI-Noveltymatch.png";
@@ -46,7 +45,8 @@ type Programme = {
   highlights: string[];
   gallery: ProgrammePhoto[];
   videoId?: string;
-  sourceUrl?: string;
+  relatedPath?: string;
+  relatedLabel?: string;
   publishedDate?: string;
 };
 
@@ -70,8 +70,8 @@ const programmes: Programme[] = [
       { src: riseUpOne, alt: "Rise Up Patriots Conference 1.0 event artwork" },
       { src: riseUpTwo, alt: "Participants at a Rise Up Patriots conference" },
     ],
-    sourceUrl:
-      "https://www.unveilingnigeria.ng/news-details/unveiling-and-rebranding-nigeria-initiative-announces-rise-patriot-conference-20",
+    relatedPath: "/programmes/rise-up-patriots",
+    relatedLabel: "Explore the conference series",
   },
   {
     slug: "rise-up-patriots-2",
@@ -98,8 +98,8 @@ const programmes: Programme[] = [
       { src: riseUpTwo, alt: "Rise Up Patriots Conference 2.0 gathering" },
       { src: programmesHero, alt: "Young people taking part in a URNI programme" },
     ],
-    sourceUrl:
-      "https://www.unveilingnigeria.ng/news-details/unveiling-and-rebranding-nigeria-initiative-announces-rise-patriot-conference-20",
+    relatedPath: "/news/rise-up-patriots-conference-2",
+    relatedLabel: "Read the local conference report",
   },
   {
     slug: "rise-up-patriots-3",
@@ -125,7 +125,8 @@ const programmes: Programme[] = [
       { src: riseUpThree, alt: "Rise Up Patriots Conference 3.0 press event" },
       { src: programmesHero, alt: "Young people gathered at a URNI programme" },
     ],
-    sourceUrl: "https://riseup.unveilingnigeria.ng/",
+    relatedPath: "/programmes/rise-up-patriots",
+    relatedLabel: "Explore the conference series",
   },
   {
     slug: "urni-novelty-match",
@@ -174,8 +175,8 @@ const programmes: Programme[] = [
       { src: ntmlFlyer, alt: "Nigeria Through My Lens competition flyer" },
       { src: ntmlPhoto, alt: "A creative image from URNI’s patriotism and storytelling work" },
     ],
-    sourceUrl:
-      "https://www.unveilingnigeria.ng/news-details/nigeria-through-my-lens-urni-unveils-photography-contest-showcase-nigerias-beauty",
+    relatedPath: "/news/nigeria-through-my-lens",
+    relatedLabel: "Read the local contest report",
   },
   {
     slug: "fop-book-distribution",
@@ -219,8 +220,8 @@ const programmes: Programme[] = [
       { src: fopSchoolVisit, alt: "URNI volunteers working with students" },
     ],
     publishedDate: "Published 16 June 2026",
-    sourceUrl:
-      "https://www.unveilingnigeria.ng/projects-details/urni-diaspora-supported-computer-literacy-and-digital-skills-project",
+    relatedPath: "/programmes",
+    relatedLabel: "Browse all programmes",
   },
   {
     slug: "community-civic-outreach",
@@ -286,8 +287,8 @@ const riseUpSeries: Programme = {
     { src: riseUpTwo, alt: "Participants at a Rise Up Patriots conference" },
     { src: riseUpThree, alt: "Rise Up Patriots conference event" },
   ],
-  sourceUrl:
-    "https://www.unveilingnigeria.ng/news-details/unveiling-and-rebranding-nigeria-initiative-announces-rise-patriot-conference-20",
+  relatedPath: "/news/rise-up-patriots-conference-2",
+  relatedLabel: "Read the local conference report",
 };
 
 const featuredProgrammeSlugs = [
@@ -557,10 +558,7 @@ export function ProgrammesPage() {
       : projects.filter((project) => project.category === activeCategory);
 
   return (
-    <div
-      className="urni-brand-cursor w-full overflow-x-clip bg-white text-[#173c2e]"
-      style={{ cursor: `url(${cursorIcon}) 8 8, auto` }}
-    >
+    <div className="w-full overflow-x-clip bg-white text-[#173c2e]">
       <Navbar overlapsHero />
 
       <main>
@@ -774,10 +772,10 @@ export function ProgrammesPage() {
               </p>
             </div>
             <Link
-              to="/volunteer"
+              to="/membership"
               className="inline-flex w-fit shrink-0 items-center gap-3 rounded-full bg-[#f4ca67] px-6 py-3.5 text-sm font-extrabold text-[#173c2e] transition hover:bg-white"
             >
-              Join the volunteer network <span aria-hidden="true">↗</span>
+              Become a member <span aria-hidden="true">↗</span>
             </Link>
           </Reveal>
         </section>
@@ -794,10 +792,7 @@ export function RiseUpPatriotsSeriesPage() {
   );
 
   return (
-    <div
-      className="urni-brand-cursor w-full overflow-x-clip bg-white text-[#173c2e]"
-      style={{ cursor: `url(${cursorIcon}) 8 8, auto` }}
-    >
+    <div className="w-full overflow-x-clip bg-white text-[#173c2e]">
       <Navbar />
 
       <main>
@@ -890,10 +885,7 @@ export function ProgrammeDetailPage() {
 
   if (!programme) {
     return (
-      <div
-        className="urni-brand-cursor flex min-h-screen flex-col bg-white text-[#173c2e]"
-        style={{ cursor: `url(${cursorIcon}) 8 8, auto` }}
-      >
+      <div className="flex min-h-screen flex-col bg-white text-[#173c2e]">
         <Navbar />
         <main className="mx-auto flex w-full max-w-[1240px] flex-1 flex-col justify-center px-5 py-20 sm:px-8 lg:px-12">
           <p className="text-xs font-black uppercase tracking-[0.16em] text-[#987222]">
@@ -921,10 +913,7 @@ export function ProgrammeDetailPage() {
     { label: "Theme", value: programme.theme },
   ].filter((fact): fact is { label: string; value: string } => Boolean(fact.value));
   return (
-    <div
-      className="urni-brand-cursor w-full overflow-x-clip bg-white text-[#173c2e]"
-      style={{ cursor: `url(${cursorIcon}) 8 8, auto` }}
-    >
+    <div className="w-full overflow-x-clip bg-white text-[#173c2e]">
       <Navbar />
 
       <main>
@@ -1033,15 +1022,14 @@ export function ProgrammeDetailPage() {
                   </li>
                 ))}
               </ul>
-              {programme.sourceUrl && (
-                <a
-                  href={programme.sourceUrl}
-                  target="_blank"
-                  rel="noreferrer"
+              {programme.relatedPath && (
+                <Link
+                  to={programme.relatedPath}
                   className="mt-7 inline-flex items-center gap-2 border-b border-[#0b6749] pb-1 text-sm font-extrabold text-[#0b6749] transition hover:border-[#987222] hover:text-[#987222]"
                 >
-                  Official programme information <span aria-hidden="true">↗</span>
-                </a>
+                  {programme.relatedLabel ?? "Explore related programme"}
+                  <span aria-hidden="true">→</span>
+                </Link>
               )}
             </Reveal>
           </div>

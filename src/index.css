@@ -35,35 +35,17 @@ img {
   max-width: 100%;
 }
 
-button,
-input,
-img {
-  font: inherit;
+@layer base {
+  button,
+  input,
+  img {
+    font: inherit;
+  }
 }
 
 button {
   border: none;
   cursor: pointer;
-}
-
-.urni-brand-cursor * {
-  cursor: inherit !important;
-}
-
-.urni-brand-cursor input,
-.urni-brand-cursor textarea,
-.urni-brand-cursor [contenteditable="true"] {
-  cursor: text !important;
-}
-
-.urni-brand-cursor a,
-.urni-brand-cursor button,
-.urni-brand-cursor select,
-.urni-brand-cursor summary,
-.urni-brand-cursor [role="button"],
-.urni-brand-cursor input[type="button"],
-.urni-brand-cursor input[type="submit"] {
-  cursor: pointer !important;
 }
 
 /* ========================================================
@@ -154,6 +136,42 @@ button {
   0% {
     background-position: -200% 0;
   }
+
+  @keyframes donationHeroDrift {
+    0%, 100% {
+      transform: scale(1.035) translate3d(0, 0, 0);
+    }
+    50% {
+      transform: scale(1.075) translate3d(-0.45%, -0.8%, 0);
+    }
+  }
+
+  @keyframes donationOrbFloat {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(18px, -24px, 0) scale(1.08);
+    }
+  }
+
+  @keyframes donationArrowNudge {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(5px);
+    }
+  }
+
+  @keyframes donationButtonShine {
+    0% {
+      transform: translateX(-180%) skewX(-18deg);
+    }
+    55%, 100% {
+      transform: translateX(260%) skewX(-18deg);
+    }
+  }
   100% {
     background-position: 200% 0;
   }
@@ -195,6 +213,48 @@ button {
   to {
     opacity: 1;
     transform: translateY(0) rotate(-45deg) scale(1);
+  }
+}
+
+@keyframes membershipPassportFloat {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) perspective(1000px) rotateY(-8deg) rotateZ(-3deg);
+  }
+  50% {
+    transform: translate(-50%, calc(-50% - 12px)) perspective(1000px) rotateY(-3deg) rotateZ(-1deg);
+  }
+}
+
+@keyframes membershipOrbitSpin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes membershipTokenFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes membershipPassportSheen {
+  0%,
+  30% {
+    transform: translateX(-160%) skewX(-18deg);
+    opacity: 0;
+  }
+  38% {
+    opacity: 0.65;
+  }
+  56%,
+  100% {
+    transform: translateX(420%) skewX(-18deg);
+    opacity: 0;
   }
 }
 
@@ -311,13 +371,8 @@ button {
   perspective: 1000px;
   perspective-origin: 50% 50%;
   transform-style: preserve-3d;
-  cursor: grab;
   touch-action: pan-y;
   user-select: none;
-}
-
-.community-gallery-dragging {
-  cursor: grabbing;
 }
 
 .community-gallery-card {
@@ -330,7 +385,6 @@ button {
   border-radius: 0.65rem;
   background: #e8ebe8;
   box-shadow: 0 18px 38px rgba(20, 26, 44, 0.25);
-  cursor: grab;
   opacity: 0;
   touch-action: pan-y;
   transform-style: preserve-3d;
@@ -402,6 +456,17 @@ button {
     transition: none;
     will-change: auto;
   }
+
+  .donate-hero-image,
+  .donate-orb,
+  .donate-arrow,
+  .donate-submit-shine,
+  .membership-passport,
+  .membership-orbit-spin,
+  .membership-token-float,
+  .membership-passport-sheen::after {
+    animation: none !important;
+  }
 }
 
 @media (max-width: 640px) {
@@ -471,6 +536,76 @@ button {
 
 .animate-pulse-soft {
   animation: pulseSoft 3s ease-in-out infinite;
+}
+
+.membership-passport {
+  animation: membershipPassportFloat 7s ease-in-out infinite;
+  transform: translate(-50%, -50%) perspective(1000px) rotateY(-8deg) rotateZ(-3deg);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.membership-orbit-spin {
+  animation: membershipOrbitSpin 36s linear infinite;
+  will-change: transform;
+}
+
+.membership-token-float {
+  animation: membershipTokenFloat 5s ease-in-out infinite;
+}
+
+.membership-token-float--second {
+  animation-delay: -1.7s;
+}
+
+.membership-token-float--third {
+  animation-delay: -3.2s;
+}
+
+.membership-passport-sheen {
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.membership-passport-sheen::after {
+  position: absolute;
+  inset: -20% auto -20% -35%;
+  width: 28%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  content: "";
+  transform: skewX(-18deg);
+  animation: membershipPassportSheen 8s ease-in-out infinite;
+}
+
+.donate-hero-image {
+  animation: donationHeroDrift 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.donate-orb {
+  animation: donationOrbFloat 8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.donate-arrow {
+  display: inline-block;
+  animation: donationArrowNudge 1.8s ease-in-out infinite;
+}
+
+.donate-submit {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.donate-submit-shine {
+  position: absolute;
+  inset: -20% auto -20% -35%;
+  width: 28%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: skewX(-18deg);
+  animation: donationButtonShine 3.8s ease-in-out infinite;
+  pointer-events: none;
 }
 
 /* Interactive button bouncy hover effect */

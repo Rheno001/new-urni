@@ -10,9 +10,15 @@ import {
 import { Footer } from "./components/landing/Footer/Footer";
 import { Navbar } from "./components/landing/Navbar/Navbar";
 import { AboutPage } from "./AboutPage";
+import { PatronPage } from "./PatronPage";
+import { MembershipPage } from "./MembershipPage";
 import { ContactPage } from "./ContactPage";
 import { GalleryPage } from "./GalleryPage";
 import { VolunteerPage } from "./VolunteerPage";
+import { DonatePage } from "./DonatePage";
+import { NewsPage } from "./NewsPage";
+import { NewsArticlePage } from "./NewsArticlePage";
+import { newsArticles as articles } from "./newsArticles";
 import {
   ProgrammeDetailPage,
   ProgrammesPage,
@@ -21,7 +27,6 @@ import {
 import { SponsorCarousel } from "./components/animations/SponsorCarousel";
 import { Reveal, Parallax } from "./components/animations/ScrollReveal";
 import logoImage from "./assets/URNI-logo.png";
-import cursorIcon from "./assets/URNI LOGO - ICON.svg";
 import mapImage from "./assets/map2.webp";
 import heroImage from "./assets/donate-hero.webp";
 import storyImage from "./assets/story.webp";
@@ -38,6 +43,7 @@ const navItems = [
   "Home",
   "About Us",
   "What We Do",
+  "Article",
   "Gallery",
   "Contact Us",
 ];
@@ -71,62 +77,6 @@ const highlights = [
   { label: "National Identity", total: "250+ ethnic groups", tone: "light" },
   { label: "Our people", total: "230M citizens", tone: "gold" },
   { label: "Heritage", total: "500+ languages", tone: "green" },
-];
-
-const articles = [
-  {
-    title:
-      "Unveiling and Rebranding Nigeria Initiative Announces the Rise Up Patriot Conference 2.0",
-    date: "13 Oct, 2025",
-    views: "2277",
-    image:
-      "https://www.unveilingnigeria.ng/storage/app/media/news/RISE%20UP%20PATRIOTS%20CONFERENCE%20NEWS.png",
-    link: "https://www.unveilingnigeria.ng/news-details/unveiling-and-rebranding-nigeria-initiative-announces-rise-patriot-conference-20",
-  },
-  {
-    title:
-      "URNI Engages NOA on Strengthening National Patriotism and Youth Development",
-    date: "21 Aug, 2025",
-    views: "1904",
-    image:
-      "https://www.unveilingnigeria.ng/storage/app/media/news/WhatsApp%20Image%202025-08-24%20at%2020.20.18_0cfd9301.jpg",
-    link: "https://www.unveilingnigeria.ng/news-details/urni-engages-noa-strengthening-national-patriotism-and-youth-development",
-  },
-  {
-    title:
-      "Nigerian Photographer Sets New Guinness World Record for Most Headshots In One Hour",
-    date: "18 Dec, 2024",
-    views: "2189",
-    image:
-      "https://www.unveilingnigeria.ng/storage/app/media/news/Selected%20News%20Image%204.jpg",
-    link: "https://www.unveilingnigeria.ng/news-details/nigerian-photographer-sets-new-guinness-world-record-most-headshots-one-hour",
-  },
-  {
-    title:
-      "Nigeria Through My Lens: URNI Unveils Photography Contest to Showcase Nigeria’s Beauty",
-    date: "24 Aug, 2025",
-    views: "2352",
-    image:
-      "https://www.unveilingnigeria.ng/storage/app/media/news/NTML%20NEW%20WEBSITE%20NEWS%202.png",
-    link: "https://www.unveilingnigeria.ng/news-details/nigeria-through-my-lens-urni-unveils-photography-contest-showcase-nigerias-beauty",
-  },
-  {
-    title:
-      "Nigerian Army's Operation Fansan Yamma Is Winning Against Terrorism",
-    date: "23 Jan, 2025",
-    views: "1792",
-    image:
-      "https://www.unveilingnigeria.ng/storage/app/media/news/Selected%20News%20Image%202.jpg",
-    link: "https://www.unveilingnigeria.ng/news-details/nigerian-armys-operation-fansan-yamma-winning-against-terrorism",
-  },
-  {
-    title: "D’Tigress Make History with 5th Consecutive AfroBasket Title",
-    date: "20 Aug, 2025",
-    views: "1688",
-    image:
-      "https://www.unveilingnigeria.ng/storage/app/media/news/DTigress.png",
-    link: "https://www.unveilingnigeria.ng/news-details/dtigress-make-history-5th-consecutive-afrobasket-title",
-  },
 ];
 
 const events = [
@@ -213,18 +163,24 @@ function EventDetailPage() {
 
   if (!event) {
     return (
-      <div className="urni-brand-cursor flex min-h-screen flex-col bg-white text-[#333]">
-        <Navbar />
-        <main className="flex flex-1 items-start justify-center px-4 py-10">
-          <div className="mx-auto max-w-3xl rounded-4xl bg-white/80 p-8 shadow-[0_18px_45px_rgba(1,68,33,0.12)] backdrop-blur-sm">
-            <h1 className="text-3xl font-black text-[#025836]">
-              Event not found
+      <div className="flex min-h-screen flex-col bg-[#f7f8f4] text-[#19372d]">
+        <Navbar items={navItems} />
+        <main className="flex flex-1 items-center justify-center px-5 py-20">
+          <div className="w-full max-w-xl rounded-[28px] border border-[#e1e9e1] bg-white p-8 shadow-[0_20px_60px_rgba(17,48,34,0.08)] sm:p-12">
+            <p className="text-xs font-black uppercase tracking-[0.2em] text-[#0a7a5d]">
+              URNI events
+            </p>
+            <h1 className="mt-4 text-3xl font-black tracking-[-0.05em] text-[#102019] sm:text-4xl">
+              This event could not be found.
             </h1>
+            <p className="mt-4 leading-7 text-[#607168]">
+              It may have moved, or the link may be incorrect.
+            </p>
             <Link
-              to="/"
-              className="mt-6 inline-flex text-[#025836] underline underline-offset-4"
+              to="/#events"
+              className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#0a7a5d] px-6 py-3 text-sm font-black text-white transition hover:bg-[#075d46]"
             >
-              ← Back to home
+              Browse all events <span aria-hidden="true">→</span>
             </Link>
           </div>
         </main>
@@ -233,70 +189,204 @@ function EventDetailPage() {
     );
   }
 
+  const relatedEvents = events
+    .filter((item) => item.id !== event.id)
+    .slice(0, 3);
+  const eventNumber = String(
+    events.findIndex((item) => item.id === event.id) + 1,
+  ).padStart(2, "0");
+
   return (
-    <div className="urni-brand-cursor flex min-h-screen flex-col bg-white text-[#333]">
-      <Navbar />
-      <main className="flex-1 px-4 py-8">
-        <div className="mx-auto max-w-5xl rounded-4xl bg-white/80 p-4 shadow-[0_18px_45px_rgba(1,68,33,0.12)] backdrop-blur-sm md:p-8">
-          <Link
-            to="/"
-            className="mb-6 inline-flex items-center text-base font-bold text-[#025836]"
-          >
-            ← Back to events
-          </Link>
-
-          <div className="overflow-hidden rounded-3xl border border-[#dfe9e1] bg-[#f8f9fa]">
-            <img
-              src={event.image}
-              alt={event.title}
-              className="h-85 w-full object-cover md:h-105"
-            />
-          </div>
-
-          <div className="mt-8 space-y-6">
-            <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#025836]">
-              Event &amp; Program
-            </p>
-            <h1 className="text-4xl font-black tracking-tighter text-[#0b1511] md:text-5xl">
-              {event.title}
-            </h1>
-            <div className="flex flex-wrap gap-3 text-sm font-bold text-[#2d4d43]">
-              <span className="rounded-full bg-[#e8f6ec] px-3 py-2">
-                {event.date}
-              </span>
-              <span className="rounded-full bg-[#fff4ce] px-3 py-2">
-                {event.time}
-              </span>
-              <span className="rounded-full bg-[#edf7ff] px-3 py-2">
-                {event.location}
-              </span>
+    <div className="min-h-screen bg-[#f3f5ef] text-[#19372d]">
+      <Navbar items={navItems} />
+      <main>
+        <section className="px-5 pb-4 pt-3 sm:px-8 sm:pb-5 sm:pt-4">
+          <div className="mx-auto max-w-[1240px]">
+            <div className="flex items-center justify-between gap-4">
+              <Link
+                to="/#events"
+                className="inline-flex items-center gap-2 text-sm font-bold text-[#385a49] transition hover:text-[#0a7a5d]"
+              >
+                <span aria-hidden="true">←</span> All events
+              </Link>
+              <p className="text-xs font-black uppercase tracking-[0.16em] text-[#718078]">
+                Event brief <span className="mx-1.5 text-[#c39c22]">/</span>{" "}
+                {eventNumber}
+              </p>
             </div>
-            <p className="max-w-3xl text-lg leading-8 text-[#4b5d58]">
-              {event.description}
-            </p>
 
-            <ul className="space-y-3 text-base text-[#2f4d46]">
-              {event.points.map((point) => (
-                <li key={point} className="flex items-start gap-3">
-                  <span
-                    className="mt-1 h-2.5 w-2.5 rounded-full bg-[#f0c419]"
-                    aria-hidden="true"
-                  />
-                  <span>{point}</span>
+            <div className="mt-4 grid grid-cols-2 gap-3 lg:h-[calc(100svh-190px)] lg:min-h-[420px] lg:max-h-[680px] lg:grid-cols-12 lg:grid-rows-2">
+              <section className="col-span-2 flex min-h-[280px] flex-col justify-center rounded-[26px] border border-[#e1e8df] bg-white p-5 sm:min-h-[300px] sm:p-7 lg:col-span-8 lg:min-h-0 lg:p-5">
+                <div>
+                  <p className="flex items-center gap-3 text-xs font-black uppercase tracking-[0.2em] text-[#0a7a5d]">
+                    <span className="h-2 w-2 rounded-full bg-[#e6b91e]" />
+                    URNI community programme
+                  </p>
+                  <h1 className="mt-3 max-w-3xl text-[clamp(2.2rem,4vw,3.5rem)] font-black leading-[0.88] tracking-[-0.075em] text-[#102019] lg:mt-3">
+                    {event.title}
+                  </h1>
+                  <p className="mt-3 max-w-2xl text-sm leading-6 text-[#607168] sm:text-base sm:leading-6">
+                    {event.description}
+                  </p>
+                </div>
+              </section>
+
+              <section className="relative isolate col-span-1 flex min-h-[150px] flex-col justify-between overflow-hidden rounded-[26px] bg-[#013c2d] p-4 text-white sm:min-h-[170px] sm:p-6 lg:col-span-4 lg:min-h-0 lg:p-5">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-10 -top-14 -z-10 h-48 w-48 rounded-full border-[28px] border-[#f0c52d]/20"
+                />
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-[#f0c52d]">
+                  Event date
+                </p>
+                <p className="mt-4 text-[clamp(1.1rem,4.4vw,4rem)] font-black leading-none tracking-[-0.06em] sm:text-[clamp(1.5rem,4.4vw,4rem)]">
+                  {event.date}
+                </p>
+                <p className="mt-3 text-[0.6rem] font-bold uppercase tracking-[0.16em] text-white/60 sm:text-xs">
+                  URNI · {eventNumber} / {String(events.length).padStart(2, "0")}
+                </p>
+              </section>
+
+              <figure className="relative isolate col-span-1 min-h-[150px] overflow-hidden rounded-[26px] bg-[#dfe8df] sm:min-h-[190px] lg:col-span-7 lg:min-h-0">
+                <img
+                  src={event.image}
+                  alt={event.title}
+                  className="absolute inset-0 h-full w-full object-cover"
+                  fetchPriority="high"
+                />
+                <figcaption className="absolute bottom-4 left-4 rounded-full border border-white/70 bg-white/90 px-4 py-2 text-[0.65rem] font-black uppercase tracking-[0.14em] text-[#214b39] shadow-sm backdrop-blur-sm sm:bottom-5 sm:left-5">
+                  {event.location} · Community programme
+                </figcaption>
+              </figure>
+
+              <aside className="col-span-2 flex min-h-[160px] flex-col justify-between rounded-[26px] bg-[#f0c52d] p-5 text-[#173c2c] sm:min-h-[180px] sm:p-6 lg:col-span-5 lg:min-h-0 lg:p-5">
+                <div>
+                  <p className="text-xs font-black uppercase tracking-[0.18em]">
+                    At a glance
+                  </p>
+                  <dl className="mt-4 grid grid-cols-2 gap-x-5 gap-y-4">
+                    <div>
+                      <dt className="text-[0.65rem] font-black uppercase tracking-[0.14em] text-[#42614f]">
+                        Time
+                      </dt>
+                      <dd className="mt-1 text-sm font-black">{event.time}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[0.65rem] font-black uppercase tracking-[0.14em] text-[#42614f]">
+                        Location
+                      </dt>
+                      <dd className="mt-1 text-sm font-black">
+                        {event.location}
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[#173c2c]/20 pt-4">
+                  <Link
+                    to="/volunteer"
+                    className="text-sm font-black transition hover:underline hover:underline-offset-4"
+                  >
+                    Explore membership <span aria-hidden="true">→</span>
+                  </Link>
+                  <Link
+                    to="/donate"
+                    className="flex h-11 w-11 items-center justify-center rounded-full bg-[#173c2c] text-xl text-white transition hover:scale-105"
+                    aria-label="Support URNI"
+                  >
+                    <span aria-hidden="true">↗</span>
+                  </Link>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="event-focus"
+          className="scroll-mt-28 bg-white px-5 py-14 sm:px-8 sm:py-20"
+        >
+          <div className="mx-auto max-w-[1240px]">
+            <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-[#0a7a5d]">
+                  The programme
+                </p>
+                <h2 className="mt-3 text-3xl font-black tracking-[-0.055em] text-[#102019] sm:text-4xl">
+                  Where this event puts its focus
+                </h2>
+              </div>
+            </div>
+            <ol className="grid gap-3 md:grid-cols-3">
+              {event.points.map((point, index) => (
+                <li
+                  key={point}
+                  className="flex min-h-[190px] flex-col justify-between rounded-[22px] border border-[#e1e8df] bg-[#f7f8f4] p-5 sm:p-6"
+                >
+                  <span className="text-sm font-black tracking-[0.12em] text-[#ae8615]">
+                    0{index + 1}
+                  </span>
+                  <span className="mt-8 text-lg font-extrabold leading-7 text-[#294236]">
+                    {point}
+                  </span>
                 </li>
               ))}
-            </ul>
-
-            <a
-              className="inline-flex items-center rounded-full bg-[#025836] px-6 py-3 text-base font-black text-white shadow-[0_12px_24px_rgba(2,88,54,0.2)] transition hover:-translate-y-0.5"
-              href="https://www.unveilingnigeria.ng/donate"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Support this event
-            </a>
+            </ol>
           </div>
-        </div>
+        </section>
+
+        <section className="border-t border-[#e3eae3] bg-white px-5 py-14 sm:px-8 sm:py-16">
+          <div className="mx-auto max-w-[1120px]">
+            <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-[#0a7a5d]">
+                  Discover more
+                </p>
+                <h2 className="mt-2 text-3xl font-black tracking-[-0.05em] text-[#102019]">
+                  More URNI events
+                </h2>
+              </div>
+              <Link
+                to="/#events"
+                className="text-sm font-extrabold text-[#0a684d] transition hover:text-[#987222]"
+              >
+                Browse all events <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+            <div className="grid gap-4 md:grid-cols-3">
+              {relatedEvents.map((item) => (
+                <Link
+                  key={item.id}
+                  to={`/events/${item.id}`}
+                  className="group overflow-hidden rounded-[20px] border border-[#e3eae3] bg-[#fbfcfa] transition hover:-translate-y-1 hover:border-[#b8d1bf] hover:shadow-[0_18px_40px_rgba(17,48,34,0.09)]"
+                >
+                  <div className="relative h-44 overflow-hidden bg-[#e8eee8]">
+                    <img
+                      src={item.image}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                    <span className="absolute bottom-3 left-3 rounded-full bg-[#102019]/80 px-3 py-1.5 text-[0.65rem] font-black uppercase tracking-[0.12em] text-white backdrop-blur-sm">
+                      {item.date}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 p-4">
+                    <span className="font-extrabold text-[#19372d]">
+                      {item.title}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="shrink-0 text-lg text-[#0a7a5d] transition-transform group-hover:translate-x-1"
+                    >
+                      →
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
     </div>
@@ -364,11 +454,11 @@ function HomePage() {
   }, [eventScrollSpeed, isPaused]);
 
   return (
-    <div className="urni-brand-cursor w-full bg-white text-[#333]" style={{ cursor: `url(${cursorIcon}) 8 8, auto` }}>
+    <div className="w-full bg-white text-[#333]">
       <Navbar
         items={navItems}
-        ctaLabel="Volunteer"
-        ctaHref="/volunteer"
+        ctaLabel="Membership"
+        ctaHref="/membership"
       />
 
       <main className="mx-auto w-[min(100%,1360px)]">
@@ -394,17 +484,15 @@ function HomePage() {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <a
+                <Link
                   className="btn-bounce inline-flex items-center gap-3 rounded-full bg-[#025836] px-6 py-3.5 text-base font-black text-white shadow-[0_12px_28px_rgba(2,88,54,0.28)] transition-all"
-                  href="https://www.unveilingnigeria.ng/about-us"
-                  target="_blank"
-                  rel="noreferrer"
+                  to="/about-us"
                 >
                   Discover Now
                   <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#ffd700] text-[#014421] transition-transform duration-300 group-hover:translate-x-1">
                     →
                   </span>
-                </a>
+                </Link>
               </div>
             </Reveal>
 
@@ -512,15 +600,13 @@ function HomePage() {
                 </div>
               </div>
 
-              <a
-                href="https://www.unveilingnigeria.ng/about-us"
-                target="_blank"
-                rel="noreferrer"
+              <Link
+                to="/about-us"
                 className="btn-bounce mt-6 inline-flex items-center gap-3 rounded-full bg-[#0a7a5d] px-6 py-4 text-lg font-black text-white shadow-[0_12px_24px_rgba(10,122,93,0.22)] transition-all"
               >
                 About More
                 <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-              </a>
+              </Link>
             </Reveal>
           </div>
 
@@ -583,18 +669,16 @@ function HomePage() {
                 </span>
               </div>
             </div>
-            <a
+            <Link
               className="btn-bounce mt-6 inline-flex w-fit rounded-full border border-[#dfe9e1] px-5 py-3 text-sm font-extrabold uppercase tracking-[0.08em] text-[#025836] transition hover:border-[#025836] hover:bg-[#f1ffef]"
-              href="https://www.unveilingnigeria.ng/about-us"
-              target="_blank"
-              rel="noreferrer"
+              to="/programmes"
             >
               Learn more
-            </a>
+            </Link>
           </Reveal>
         </section>
 
-        <section className="px-5 pb-16 sm:px-6 md:px-8">
+        <section className="scroll-mt-28 px-5 pb-16 sm:px-6 md:px-8">
           <Reveal direction="up" className="mb-8 text-center">
             <p className="text-sm font-extrabold uppercase tracking-[0.2em] text-[#025836]">
               Volunteer with us
@@ -641,7 +725,7 @@ function HomePage() {
           </div>
         </section>
 
-        <section className="px-5 pb-16 sm:px-6 md:px-8">
+        <section id="featured-news" className="scroll-mt-28 px-5 pb-16 sm:px-6 md:px-8">
           <Reveal direction="up" className="mb-8">
             <p className="text-sm font-extrabold uppercase tracking-[0.2em] text-[#025836]">
               Featured News &amp; Blogs
@@ -689,7 +773,7 @@ function HomePage() {
           </div>
         </section>
 
-        <section className="relative overflow-hidden bg-[#013c2d] px-5 py-12 text-white sm:px-6 md:px-8">
+        <section id="events" className="relative scroll-mt-28 overflow-hidden bg-[#013c2d] px-5 py-12 text-white sm:px-6 md:px-8">
           <Parallax speed={0.14} className="pointer-events-none absolute -right-16 top-0 h-52 w-72 rotate-20 rounded-full bg-[#f0b620] opacity-95 blur-[1px]">
             <div className="h-full w-full" />
           </Parallax>
@@ -803,14 +887,12 @@ function HomePage() {
                 Are you passionate about Nigeria&apos;s progress?
               </h2>
             </div>
-            <a
+            <Link
               className="btn-bounce inline-flex items-center rounded-full bg-[#025836] px-7 py-3.5 text-base font-black text-white shadow-[0_12px_24px_rgba(2,88,54,0.35)] transition-all hover:bg-[#037246]"
-              href="https://www.unveilingnigeria.ng/donate"
-              target="_blank"
-              rel="noreferrer"
+              to="/donate"
             >
               Make a Donation
-            </a>
+            </Link>
           </section>
         </Reveal>
 
@@ -854,14 +936,12 @@ function HomePage() {
                     <p className="mt-3 text-sm font-bold text-[#666]">
                       {article.views} views
                     </p>
-                    <a
+                    <Link
                       className="btn-bounce mt-auto inline-flex w-fit rounded-full border border-[#dfe9e1] px-4 py-2 text-sm font-extrabold uppercase tracking-[0.08em] text-[#025836] transition hover:border-[#025836] hover:bg-[#f1ffef]"
-                      href={article.link}
-                      target="_blank"
-                      rel="noreferrer"
+                      to={`/news/${article.slug}`}
                     >
                       Read more
-                    </a>
+                    </Link>
                   </div>
                 </article>
               </Reveal>
@@ -888,7 +968,16 @@ function ScrollToTop() {
   useLayoutEffect(() => {
     if (!hash) {
       window.scrollTo({ top: 0, behavior: "instant" });
+      return;
     }
+
+    const frame = window.requestAnimationFrame(() => {
+      document
+        .getElementById(hash.slice(1))
+        ?.scrollIntoView({ behavior: "instant", block: "start" });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
   }, [hash, pathname]);
 
   return null;
@@ -934,9 +1023,14 @@ function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/about-us" element={<AboutPage />} />
+            <Route path="/our-patron" element={<PatronPage />} />
+            <Route path="/membership" element={<MembershipPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/volunteer" element={<VolunteerPage />} />
+            <Route path="/donate" element={<DonatePage />} />
+            <Route path="/news" element={<NewsPage />} />
+            <Route path="/news/:slug" element={<NewsArticlePage />} />
             <Route path="/programmes" element={<ProgrammesPage />} />
             <Route
               path="/programmes/rise-up-patriots"

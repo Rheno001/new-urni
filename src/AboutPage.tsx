@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { Footer } from "./components/landing/Footer/Footer";
 import { Navbar } from "./components/landing/Navbar/Navbar";
 import { Reveal } from "./components/animations/ScrollReveal";
-import cursorIcon from "./assets/URNI LOGO - ICON.svg";
 import nigeriaMap from "./assets/Nigeria Map.png";
 import aboutStory from "./assets/About-us-2.jpg";
 import abdulkadirImage from "./assets/Mr-Abdul.png";
@@ -160,10 +159,7 @@ export function AboutPage() {
   }, []);
 
   return (
-    <div
-      className="urni-brand-cursor w-full overflow-x-clip bg-white text-[#333]"
-      style={{ cursor: `url(${cursorIcon}) 8 8, auto` }}
-    >
+    <div className="w-full overflow-x-clip bg-white text-[#333]">
       <Navbar overlapsHero />
 
       <main>
@@ -423,10 +419,10 @@ export function AboutPage() {
                   national pride through community.
                 </p>
                 <Link
-                  to="/volunteer"
+                  to="/membership"
                   className="btn-bounce mt-7 inline-flex items-center gap-3 rounded-full bg-[#f2bf4b] px-6 py-3.5 text-sm font-black text-[#173d30]"
                 >
-                  Become a volunteer <span aria-hidden="true">→</span>
+                  Become a member <span aria-hidden="true">→</span>
                 </Link>
               </Reveal>
 
@@ -539,12 +535,12 @@ export function AboutPage() {
                   public service and international relations has championed
                   Nigeria&apos;s ties abroad and the importance of unity.
                 </p>
-                <a
-                  href="https://www.unveilingnigeria.ng/patron"
+                <Link
+                  to="/our-patron"
                   className="btn-bounce mt-7 inline-flex w-fit items-center gap-3 rounded-full bg-[#f2bf4b] px-5 py-3 text-sm font-black text-[#173d30]"
                 >
                   Learn more <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </div>
               <div className="relative min-h-[320px] overflow-hidden md:min-h-[470px]">
                 <img
