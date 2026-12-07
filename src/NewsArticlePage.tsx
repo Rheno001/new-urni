@@ -54,7 +54,7 @@ export function NewsArticlePage() {
     <div className="min-h-screen bg-[#f7f8f4]">
       <Navbar items={navItems} overlapsHero />
       <main>
-        <section className="relative isolate overflow-hidden bg-[linear-gradient(180deg,rgba(1,38,30,0.98),rgba(1,30,23,0.98))] px-5 pb-32 pt-16 text-white sm:px-8 sm:pb-36 sm:pt-20">
+        <section className="relative isolate overflow-hidden bg-[linear-gradient(180deg,rgba(1,38,30,0.98),rgba(1,30,23,0.98))] px-5 pb-32 pt-28 text-white sm:px-8 sm:pb-36 sm:pt-36">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-0 opacity-95"
@@ -66,13 +66,13 @@ export function NewsArticlePage() {
             }}
           />
           <div className="relative z-10 mx-auto max-w-[1120px]">
+            <Link
+              to="/news"
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm font-extrabold text-white transition hover:border-[#f0b620] hover:text-[#f0b620]"
+            >
+              <span aria-hidden="true">←</span> Back
+            </Link>
             <Reveal direction="up">
-              <Link
-                to="/news"
-                className="inline-flex items-center gap-2 text-sm font-extrabold text-white/75 transition hover:text-[#f0b620]"
-              >
-                <span aria-hidden="true">←</span> All articles
-              </Link>
               <div className="mt-9 flex flex-wrap items-center gap-3 text-[0.68rem] font-black uppercase tracking-[0.18em]">
                 <span className="rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-2 text-white/85">
                   URNI newsroom
