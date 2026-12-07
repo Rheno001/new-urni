@@ -29,7 +29,7 @@ import { Reveal, Parallax } from "./components/animations/ScrollReveal";
 import logoImage from "./assets/URNI-logo.png";
 import mapImage from "./assets/map2.webp";
 import heroImage from "./assets/donate-hero.webp";
-import storyImage from "./assets/story.webp";
+import storyImage from "./assets/Visit to WASSSA camp.png";
 import volunteerImage from "./assets/volunteer-hero.webp";
 import blogImage from "./assets/blog.webp";
 import aboutHero1 from "./assets/About-hero-1.webp";
