@@ -64,7 +64,11 @@ export function VolunteerPage() {
 
   return (
     <div className="w-full overflow-x-clip bg-white text-[#173c2e]">
+<<<<<<< HEAD
       <Navbar overlapsHero ctaLabel="Contact us" ctaHref="/contact" />
+=======
+      <Navbar overlapsHero ctaLabel="Membership" ctaHref="/membership" />
+>>>>>>> fce57cede20078f2320d9d7f0c174f91cd999105
 
       <main>
         <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#102e25] text-white sm:min-h-[calc(100svh+1.125rem)]">

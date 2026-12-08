@@ -80,7 +80,7 @@ export function Footer({
   }
 
   return (
-    <footer className="relative mx-auto mt-8 w-full max-w-370 overflow-hidden bg-[linear-gradient(180deg,rgba(1,38,30,0.98),rgba(1,30,23,0.98))] text-white">
+    <footer className="relative mt-8 w-full overflow-hidden bg-[linear-gradient(180deg,rgba(1,38,30,0.98),rgba(1,30,23,0.98))] text-white">
       <div
         className="pointer-events-none absolute inset-0 opacity-95"
         style={{

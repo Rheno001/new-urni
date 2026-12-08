@@ -419,10 +419,10 @@ export function AboutPage() {
                   national pride through community.
                 </p>
                 <Link
-                  to="/volunteer"
+                  to="/membership"
                   className="btn-bounce mt-7 inline-flex items-center gap-3 rounded-full bg-[#f2bf4b] px-6 py-3.5 text-sm font-black text-[#173d30]"
                 >
-                  Become a volunteer <span aria-hidden="true">→</span>
+                  Become a member <span aria-hidden="true">→</span>
                 </Link>
               </Reveal>
 
@@ -535,12 +535,12 @@ export function AboutPage() {
                   public service and international relations has championed
                   Nigeria&apos;s ties abroad and the importance of unity.
                 </p>
-                <a
-                  href="https://www.unveilingnigeria.ng/patron"
+                <Link
+                  to="/our-patron"
                   className="btn-bounce mt-7 inline-flex w-fit items-center gap-3 rounded-full bg-[#f2bf4b] px-5 py-3 text-sm font-black text-[#173d30]"
                 >
                   Learn more <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </div>
               <div className="relative min-h-[320px] overflow-hidden md:min-h-[470px]">
                 <img

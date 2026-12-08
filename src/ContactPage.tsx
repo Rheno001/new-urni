@@ -70,6 +70,7 @@ const navItems = [
   "Home",
   "About Us",
   "What We Do",
+  "Article",
   "Gallery",
   "Contact Us",
 ];

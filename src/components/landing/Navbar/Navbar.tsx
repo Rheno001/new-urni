@@ -7,13 +7,14 @@ const navLinks: Record<string, string> = {
   'About Us': '/about-us',
   Programmes: '/programmes',
   'What We Do': '/programmes',
+  Article: '/news',
   Gallery: '/gallery',
   'Contact Us': '/contact',
   Volunteer: '/volunteer',
   'Who We Are': '/about-us#who-we-are',
   'Mission/Vision': '/about-us#mission',
   Leadership: '/about-us#leadership-section',
-  'Our Patron': '/about-us#our-patron',
+  'Our Patron': '/our-patron',
 }
 
 type NavbarProps = {
@@ -25,16 +26,22 @@ type NavbarProps = {
 }
 
 export function Navbar({
+<<<<<<< HEAD
   items = ['Home', 'About Us', 'What We Do', 'Gallery', 'Contact Us'],
   ctaLabel = 'Donate',
   ctaHref = 'https://www.unveilingnigeria.ng/donate',
+=======
+  items = ['Home', 'About Us', 'What We Do', 'Article', 'Gallery', 'Contact Us'],
+  ctaLabel = 'Membership',
+  ctaHref = '/membership',
+>>>>>>> fce57cede20078f2320d9d7f0c174f91cd999105
   overlapsHero = false,
   onSearchClick,
 }: NavbarProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   return (
-    <header className={`sticky top-0 z-40 mx-auto mt-4 sm:mt-5 flex w-[calc(100%-1.5rem)] max-w-[1360px] items-center justify-between gap-2 rounded-[26px] border border-[#014421]/10 bg-white p-3 text-[#014421] shadow-[0_10px_30px_rgba(1,68,33,0.12)] transition-shadow duration-300 md:px-5 ${overlapsHero ? '-mb-[84px] sm:-mb-[108px]' : ''}`}>
+    <header className={`sticky top-4 z-40 mx-auto mt-4 sm:top-5 sm:mt-5 flex w-[calc(100%-1.5rem)] max-w-[1360px] items-center justify-between gap-2 rounded-[26px] border border-[#014421]/10 bg-white p-3 text-[#014421] shadow-[0_10px_30px_rgba(1,68,33,0.12)] transition-shadow duration-300 md:px-5 ${overlapsHero ? '-mb-[84px] sm:-mb-[108px]' : ''}`}>
       <div className="inline-flex shrink-0 items-center justify-center transition-transform duration-300 hover:scale-105">
         <img
           src={logo}
