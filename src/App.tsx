@@ -20,10 +20,11 @@ import {
 } from "./ProgrammesPage";
 import { SponsorCarousel } from "./components/animations/SponsorCarousel";
 import { Reveal, Parallax } from "./components/animations/ScrollReveal";
+import { SearchModal } from "./components/SearchModal";
+import { MembershipSection } from "./components/MembershipSection";
+import { registerForEvent } from "./services/api";
 import logoImage from "./assets/URNI-logo.png";
-import cursorIcon from "./assets/URNI LOGO - ICON.svg";
 import mapImage from "./assets/map2.webp";
-import heroImage from "./assets/donate-hero.webp";
 import storyImage from "./assets/story.webp";
 import volunteerImage from "./assets/volunteer-hero.webp";
 import blogImage from "./assets/blog.webp";
@@ -33,6 +34,7 @@ import aboutHero3 from "./assets/About-hero-3.webp";
 import heartDecoration from "./assets/heart-decoration.svg";
 import brushStrokeGreen from "./assets/brush-stroke-green.svg";
 import yellowRings from "./assets/yellow-rings.svg";
+import { listPublishedArticles, listUpcomingEvents, type CmsArticle, type CmsEvent } from "./services/cms";
 
 const navItems = [
   "Home",
@@ -67,165 +69,94 @@ const volunteers = [
   },
 ];
 
-const highlights = [
-  { label: "National Identity", total: "250+ ethnic groups", tone: "light" },
-  { label: "Our people", total: "230M citizens", tone: "gold" },
-  { label: "Heritage", total: "500+ languages", tone: "green" },
-];
-
-const articles = [
-  {
-    title:
-      "Unveiling and Rebranding Nigeria Initiative Announces the Rise Up Patriot Conference 2.0",
-    date: "13 Oct, 2025",
-    views: "2277",
-    image:
-      "https://www.unveilingnigeria.ng/storage/app/media/news/RISE%20UP%20PATRIOTS%20CONFERENCE%20NEWS.png",
-    link: "https://www.unveilingnigeria.ng/news-details/unveiling-and-rebranding-nigeria-initiative-announces-rise-patriot-conference-20",
-  },
-  {
-    title:
-      "URNI Engages NOA on Strengthening National Patriotism and Youth Development",
-    date: "21 Aug, 2025",
-    views: "1904",
-    image:
-      "https://www.unveilingnigeria.ng/storage/app/media/news/WhatsApp%20Image%202025-08-24%20at%2020.20.18_0cfd9301.jpg",
-    link: "https://www.unveilingnigeria.ng/news-details/urni-engages-noa-strengthening-national-patriotism-and-youth-development",
-  },
-  {
-    title:
-      "Nigerian Photographer Sets New Guinness World Record for Most Headshots In One Hour",
-    date: "18 Dec, 2024",
-    views: "2189",
-    image:
-      "https://www.unveilingnigeria.ng/storage/app/media/news/Selected%20News%20Image%204.jpg",
-    link: "https://www.unveilingnigeria.ng/news-details/nigerian-photographer-sets-new-guinness-world-record-most-headshots-one-hour",
-  },
-  {
-    title:
-      "Nigeria Through My Lens: URNI Unveils Photography Contest to Showcase Nigeria’s Beauty",
-    date: "24 Aug, 2025",
-    views: "2352",
-    image:
-      "https://www.unveilingnigeria.ng/storage/app/media/news/NTML%20NEW%20WEBSITE%20NEWS%202.png",
-    link: "https://www.unveilingnigeria.ng/news-details/nigeria-through-my-lens-urni-unveils-photography-contest-showcase-nigerias-beauty",
-  },
-  {
-    title:
-      "Nigerian Army's Operation Fansan Yamma Is Winning Against Terrorism",
-    date: "23 Jan, 2025",
-    views: "1792",
-    image:
-      "https://www.unveilingnigeria.ng/storage/app/media/news/Selected%20News%20Image%202.jpg",
-    link: "https://www.unveilingnigeria.ng/news-details/nigerian-armys-operation-fansan-yamma-winning-against-terrorism",
-  },
-  {
-    title: "D’Tigress Make History with 5th Consecutive AfroBasket Title",
-    date: "20 Aug, 2025",
-    views: "1688",
-    image:
-      "https://www.unveilingnigeria.ng/storage/app/media/news/DTigress.png",
-    link: "https://www.unveilingnigeria.ng/news-details/dtigress-make-history-5th-consecutive-afrobasket-title",
-  },
-];
-
-const events = [
-  {
-    id: "school-supplies-drive",
-    title: "School Supplies Drive",
-    date: "10 Jun 2026",
-    time: "10:00 AM",
-    location: "Abuja",
-    image: storyImage,
-    description:
-      "A community outreach focused on helping children return to school with the essentials they need to learn with confidence and dignity.",
-    points: [
-      "Back-to-school kits for children",
-      "Volunteer-led distribution across communities",
-      "Partnering with local schools and families",
-    ],
-  },
-  {
-    id: "community-health-outreach",
-    title: "Community Health Outreach",
-    date: "12 Jul 2026",
-    time: "9:30 AM",
-    location: "Kano",
-    image: blogImage,
-    description:
-      "We will bring life-saving health education, screening support and community care to families in underserved neighbourhoods.",
-    points: [
-      "Health screening and awareness",
-      "Maternal and child wellness support",
-      "Community advisory and follow-up",
-    ],
-  },
-  {
-    id: "food-relief-day",
-    title: "Food Relief Day",
-    date: "18 Aug 2026",
-    time: "8:00 AM",
-    location: "Jos",
-    image: volunteerImage,
-    description:
-      "A practical response to food insecurity, bringing support, comfort and nourishment to families in crisis and displacement.",
-    points: [
-      "Emergency food packs",
-      "Care packages for vulnerable families",
-      "Volunteer coordination and logistics",
-    ],
-  },
-  {
-    id: "youth-innovation-forum",
-    title: "Youth Innovation Forum",
-    date: "22 Sep 2026",
-    time: "1:00 PM",
-    location: "Lagos",
-    image: heroImage,
-    description:
-      "An open platform for Nigerian youth to connect, learn and co-create solutions for a more prosperous and inclusive future.",
-    points: [
-      "Startup and innovation sessions",
-      "Mentorship and networking",
-      "Solutions for local community challenges",
-    ],
-  },
-  {
-    id: "patriotism-and-culture-day",
-    title: "Patriotism & Culture Day",
-    date: "05 Oct 2026",
-    time: "11:00 AM",
-    location: "Enugu",
-    image: storyImage,
-    description:
-      "A celebration of Nigerian heritage, identity and national pride through culture, performances, and community engagement.",
-    points: [
-      "Cultural showcases and storytelling",
-      "Youth leadership moments",
-      "National unity and civic engagement",
-    ],
-  },
-];
-
 function EventDetailPage() {
   const { eventId } = useParams();
-  const event = events.find((item) => item.id === eventId);
+  const [event, setEvent] = useState<CmsEvent | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [regForm, setRegForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    birthMonth: 5,
+    birthDay: 14,
+    messageOptIn: true,
+    dietaryRequirements: "",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [regStatus, setRegStatus] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
+
+  const handleRegister = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!event) return;
+    setIsSubmitting(true);
+    setRegStatus(null);
+    try {
+      const idempotencyKey =
+        typeof crypto !== "undefined" && crypto.randomUUID
+          ? crypto.randomUUID()
+          : `evt-reg-${Date.now()}`;
+      await registerForEvent(event.id, {
+        name: regForm.name,
+        email: regForm.email,
+        phone: regForm.phone,
+        idempotencyKey,
+        birthMonth: Number(regForm.birthMonth),
+        birthDay: Number(regForm.birthDay),
+        messageOptIn: regForm.messageOptIn,
+        answers: regForm.dietaryRequirements
+          ? { dietary_requirements: regForm.dietaryRequirements }
+          : undefined,
+      });
+      setRegStatus({
+        type: "success",
+        message: "You are registered for this event!",
+      });
+    } catch (err) {
+      setRegStatus({
+        type: "error",
+        message:
+          err instanceof Error
+            ? err.message
+            : "Registration failed. Please try again.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  useEffect(() => {
+    let active = true;
+    listUpcomingEvents()
+      .then((response) => {
+        if (active) {
+          const match = (response.data ?? []).find((item) => item.slug === eventId || item.id === eventId);
+          setEvent(match ?? null);
+        }
+      })
+      .catch(() => {
+        if (active) setEvent(null);
+      })
+      .finally(() => {
+        if (active) setIsLoading(false);
+      });
+    return () => { active = false; };
+  }, [eventId]);
+
+  if (isLoading) {
+    return <div className="flex min-h-screen items-center justify-center bg-white"><Navbar /><main className="flex-1 text-center"><div className="mx-auto h-16 w-16 animate-pulse rounded-full border-8 border-[#dfe9e1] border-t-[#025836]" /></main><Footer /></div>;
+  }
 
   if (!event) {
     return (
-      <div className="urni-brand-cursor flex min-h-screen flex-col bg-white text-[#333]">
+      <div className="flex min-h-screen flex-col bg-white text-[#333]">
         <Navbar />
         <main className="flex flex-1 items-start justify-center px-4 py-10">
-          <div className="mx-auto max-w-3xl rounded-4xl bg-white/80 p-8 shadow-[0_18px_45px_rgba(1,68,33,0.12)] backdrop-blur-sm">
-            <h1 className="text-3xl font-black text-[#025836]">
-              Event not found
-            </h1>
-            <Link
-              to="/"
-              className="mt-6 inline-flex text-[#025836] underline underline-offset-4"
-            >
-              ← Back to home
-            </Link>
+          <div className="mx-auto max-w-3xl rounded-4xl bg-white/80 p-8 shadow-[0_18px_45px_rgba(1,68,33,0.12)]">
+            <h1 className="text-3xl font-black text-[#025836]">Event not found</h1>
+            <Link to="/" className="mt-6 inline-flex text-[#025836] underline underline-offset-4">← Back to home</Link>
           </div>
         </main>
         <Footer />
@@ -233,68 +164,125 @@ function EventDetailPage() {
     );
   }
 
+  const formattedDate = new Intl.DateTimeFormat("en-NG", { day: "2-digit", month: "short", year: "numeric" }).format(new Date(event.startsAt));
   return (
-    <div className="urni-brand-cursor flex min-h-screen flex-col bg-white text-[#333]">
+    <div className="flex min-h-screen flex-col bg-white text-[#333]">
       <Navbar />
       <main className="flex-1 px-4 py-8">
-        <div className="mx-auto max-w-5xl rounded-4xl bg-white/80 p-4 shadow-[0_18px_45px_rgba(1,68,33,0.12)] backdrop-blur-sm md:p-8">
-          <Link
-            to="/"
-            className="mb-6 inline-flex items-center text-base font-bold text-[#025836]"
-          >
-            ← Back to events
-          </Link>
-
-          <div className="overflow-hidden rounded-3xl border border-[#dfe9e1] bg-[#f8f9fa]">
-            <img
-              src={event.image}
-              alt={event.title}
-              className="h-85 w-full object-cover md:h-105"
-            />
-          </div>
-
+        <div className="mx-auto max-w-5xl rounded-4xl bg-white/80 p-4 shadow-[0_18px_45px_rgba(1,68,33,0.12)] md:p-8">
+          <Link to="/" className="mb-6 inline-flex text-base font-bold text-[#025836]">← Back to events</Link>
+          <div className="h-85 rounded-3xl bg-gradient-to-br from-[#025836] via-[#0a7a5d] to-[#013c2d] md:h-105" />
           <div className="mt-8 space-y-6">
-            <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#025836]">
-              Event &amp; Program
-            </p>
-            <h1 className="text-4xl font-black tracking-tighter text-[#0b1511] md:text-5xl">
-              {event.title}
-            </h1>
+            <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#025836]">Event &amp; Program</p>
+            <h1 className="text-4xl font-black text-[#0b1511] md:text-5xl">{event.title}</h1>
             <div className="flex flex-wrap gap-3 text-sm font-bold text-[#2d4d43]">
-              <span className="rounded-full bg-[#e8f6ec] px-3 py-2">
-                {event.date}
-              </span>
-              <span className="rounded-full bg-[#fff4ce] px-3 py-2">
-                {event.time}
-              </span>
-              <span className="rounded-full bg-[#edf7ff] px-3 py-2">
-                {event.location}
-              </span>
+              <span className="rounded-full bg-[#e8f6ec] px-3 py-2">{formattedDate}</span>
+              {event.venue && <span className="rounded-full bg-[#edf7ff] px-3 py-2">{event.venue}</span>}
             </div>
-            <p className="max-w-3xl text-lg leading-8 text-[#4b5d58]">
-              {event.description}
-            </p>
 
-            <ul className="space-y-3 text-base text-[#2f4d46]">
-              {event.points.map((point) => (
-                <li key={point} className="flex items-start gap-3">
-                  <span
-                    className="mt-1 h-2.5 w-2.5 rounded-full bg-[#f0c419]"
-                    aria-hidden="true"
-                  />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-
-            <a
-              className="inline-flex items-center rounded-full bg-[#025836] px-6 py-3 text-base font-black text-white shadow-[0_12px_24px_rgba(2,88,54,0.2)] transition hover:-translate-y-0.5"
-              href="https://www.unveilingnigeria.ng/donate"
-              target="_blank"
-              rel="noreferrer"
+            <form
+              onSubmit={handleRegister}
+              className="mt-8 grid gap-4 rounded-3xl border border-[#dfe9e1] bg-[#f8fdf9] p-6 md:grid-cols-2"
             >
-              Support this event
-            </a>
+              <div className="md:col-span-2">
+                <h2 className="text-2xl font-black text-[#0b1511]">
+                  Register for this Event
+                </h2>
+                <p className="mt-1 text-sm text-[#4b5d58]">
+                  Reserve your spot by completing the registration form below.
+                </p>
+              </div>
+              <input
+                type="text"
+                required
+                placeholder="Full Name *"
+                value={regForm.name}
+                onChange={(e) => setRegForm({ ...regForm, name: e.target.value })}
+                className="rounded-2xl border border-[#dfe9e1] bg-white px-4 py-3 text-sm font-bold text-[#0b1511] focus:border-[#025836] focus:outline-none"
+              />
+              <input
+                type="email"
+                required
+                placeholder="Email Address *"
+                value={regForm.email}
+                onChange={(e) => setRegForm({ ...regForm, email: e.target.value })}
+                className="rounded-2xl border border-[#dfe9e1] bg-white px-4 py-3 text-sm font-bold text-[#0b1511] focus:border-[#025836] focus:outline-none"
+              />
+              <input
+                type="tel"
+                required
+                placeholder="Phone (+2348012345678) *"
+                value={regForm.phone}
+                onChange={(e) => setRegForm({ ...regForm, phone: e.target.value })}
+                className="rounded-2xl border border-[#dfe9e1] bg-white px-4 py-3 text-sm font-bold text-[#0b1511] focus:border-[#025836] focus:outline-none"
+              />
+              <input
+                type="text"
+                placeholder="Dietary Requirements (optional)"
+                value={regForm.dietaryRequirements}
+                onChange={(e) =>
+                  setRegForm({ ...regForm, dietaryRequirements: e.target.value })
+                }
+                className="rounded-2xl border border-[#dfe9e1] bg-white px-4 py-3 text-sm font-bold text-[#0b1511] focus:border-[#025836] focus:outline-none"
+              />
+              <div className="flex gap-3">
+                <input
+                  type="number"
+                  min={1}
+                  max={12}
+                  required
+                  placeholder="Birth Month"
+                  value={regForm.birthMonth}
+                  onChange={(e) =>
+                    setRegForm({ ...regForm, birthMonth: Number(e.target.value) })
+                  }
+                  className="w-1/2 rounded-2xl border border-[#dfe9e1] bg-white px-4 py-3 text-sm font-bold text-[#0b1511] focus:border-[#025836] focus:outline-none"
+                />
+                <input
+                  type="number"
+                  min={1}
+                  max={31}
+                  required
+                  placeholder="Birth Day"
+                  value={regForm.birthDay}
+                  onChange={(e) =>
+                    setRegForm({ ...regForm, birthDay: Number(e.target.value) })
+                  }
+                  className="w-1/2 rounded-2xl border border-[#dfe9e1] bg-white px-4 py-3 text-sm font-bold text-[#0b1511] focus:border-[#025836] focus:outline-none"
+                />
+              </div>
+              <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-bold text-[#2d4d43]">
+                <input
+                  type="checkbox"
+                  checked={regForm.messageOptIn}
+                  onChange={(e) =>
+                    setRegForm({ ...regForm, messageOptIn: e.target.checked })
+                  }
+                  className="h-4 w-4 accent-[#025836]"
+                />
+                Opt-in to event updates
+              </label>
+              {regStatus && (
+                <div
+                  className={`rounded-2xl p-4 text-sm font-bold md:col-span-2 ${
+                    regStatus.type === "success"
+                      ? "bg-[#e8f6ec] text-[#014421]"
+                      : "bg-[#fff5f5] text-[#9b2c2c]"
+                  }`}
+                >
+                  {regStatus.message}
+                </div>
+              )}
+              <div className="md:col-span-2">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="btn-bounce inline-flex items-center rounded-full bg-[#025836] px-7 py-3.5 text-base font-black text-white shadow-[0_12px_24px_rgba(2,88,54,0.2)] disabled:opacity-60"
+                >
+                  {isSubmitting ? "Registering..." : "Complete Registration →"}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       </main>
@@ -304,9 +292,28 @@ function EventDetailPage() {
 }
 
 function HomePage() {
+  const [cmsArticles, setCmsArticles] = useState<CmsArticle[]>([]);
+  const [cmsEvents, setCmsEvents] = useState<CmsEvent[]>([]);
+  const [articlesLoading, setArticlesLoading] = useState(true);
+  const [eventsLoading, setEventsLoading] = useState(true);
+  const [cmsError, setCmsError] = useState(false);
   const eventTrackRef = useRef<HTMLDivElement | null>(null);
   const [isPaused, setIsPaused] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const eventScrollSpeed = 100;
+
+  useEffect(() => {
+    let active = true;
+    listPublishedArticles()
+      .then((response) => { if (active) setCmsArticles(response.data ?? []); })
+      .catch(() => { if (active) setCmsError(true); })
+      .finally(() => { if (active) setArticlesLoading(false); });
+    listUpcomingEvents()
+      .then((response) => { if (active) setCmsEvents(response.data ?? []); })
+      .catch(() => { if (active) setCmsError(true); })
+      .finally(() => { if (active) setEventsLoading(false); });
+    return () => { active = false; };
+  }, []);
 
   const scrollEvents = (direction: "left" | "right") => {
     if (!eventTrackRef.current) return;
@@ -343,7 +350,7 @@ function HomePage() {
         : 0;
       lastFrame = timestamp;
 
-      const firstRepeatedEvent = track.children[events.length] as
+      const firstRepeatedEvent = track.children[cmsEvents.length] as
         | HTMLElement
         | undefined;
       const loopDistance = firstRepeatedEvent
@@ -361,14 +368,19 @@ function HomePage() {
 
     frameId = window.requestAnimationFrame(animate);
     return () => window.cancelAnimationFrame(frameId);
-  }, [eventScrollSpeed, isPaused]);
+  }, [eventScrollSpeed, isPaused, cmsEvents.length]);
 
   return (
-    <div className="urni-brand-cursor w-full bg-white text-[#333]" style={{ cursor: `url(${cursorIcon}) 8 8, auto` }}>
+    <div className="w-full bg-white text-[#333]">
       <Navbar
         items={navItems}
-        ctaLabel="Volunteer"
-        ctaHref="/volunteer"
+        ctaLabel="Donate"
+        ctaHref="https://www.unveilingnigeria.ng/donate"
+        onSearchClick={() => setIsSearchOpen(true)}
+      />
+      <SearchModal
+        isOpen={isSearchOpen}
+        onClose={() => setIsSearchOpen(false)}
       />
 
       <main className="mx-auto w-[min(100%,1360px)]">
@@ -641,54 +653,6 @@ function HomePage() {
           </div>
         </section>
 
-        <section className="px-5 pb-16 sm:px-6 md:px-8">
-          <Reveal direction="up" className="mb-8">
-            <p className="text-sm font-extrabold uppercase tracking-[0.2em] text-[#025836]">
-              Featured News &amp; Blogs
-            </p>
-            <h2 className="mt-3 text-4xl font-black tracking-[-0.06em] text-[#0b1511]">
-              Stories shaping Nigeria&apos;s future
-            </h2>
-          </Reveal>
-
-          <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr_1fr]">
-            <Reveal direction="left" duration={800} className="group overflow-hidden rounded-[30px] bg-white shadow-[0_18px_45px_rgba(1,68,33,0.06)] card-bounce-hover">
-              <div className="overflow-hidden">
-                <img
-                  src="https://www.unveilingnigeria.ng/storage/app/media/news/RISE%20UP%20PATRIOTS%20CONFERENCE%20NEWS.png"
-                  alt="Rise Up Patriots Conference"
-                  className="h-65 w-full object-cover transition duration-700 group-hover:scale-108"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className="p-5">
-                <span className="inline-block rounded-full bg-[#eef7f0] px-3 py-1 text-xs font-black uppercase tracking-[0.18em] text-[#025836]">
-                  News
-                </span>
-                <h3 className="mt-4 text-2xl font-black tracking-[-0.04em] text-[#0b1511] transition-colors duration-300 group-hover:text-[#025836]">
-                  URNI announces the Rise Up Patriot Conference 2.0
-                </h3>
-              </div>
-            </Reveal>
-
-            {highlights.map((item, index) => (
-              <Reveal key={item.label} direction="up" delay={index * 120}>
-                <div
-                  className={`card-bounce-hover group rounded-[30px] p-6 shadow-[0_18px_45px_rgba(1,68,33,0.06)] ${item.tone === "gold" ? "bg-[#fff4ce]" : item.tone === "green" ? "bg-[#e9f7ef]" : "bg-[#ffffff]"}`}
-                >
-                  <div className="text-sm font-black uppercase tracking-[0.18em] text-[#025836]">
-                    {item.label}
-                  </div>
-                  <strong className="mt-5 block text-3xl font-black tracking-tighter text-[#0b1511] transition-transform duration-300 group-hover:scale-105">
-                    {item.total}
-                  </strong>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
         <section className="relative overflow-hidden bg-[#013c2d] px-5 py-12 text-white sm:px-6 md:px-8">
           <Parallax speed={0.14} className="pointer-events-none absolute -right-16 top-0 h-52 w-72 rotate-20 rounded-full bg-[#f0b620] opacity-95 blur-[1px]">
             <div className="h-full w-full" />
@@ -763,33 +727,37 @@ function HomePage() {
               if (event.pointerType === "touch") setIsPaused(false);
             }}
           >
-            {events.concat(events).map((event, index) => (
-              <Link
-                key={`${event.id}-${index}`}
-                to={`/events/${event.id}`}
-                className="group relative block h-90 w-70 shrink-0 overflow-hidden rounded-[28px] border border-white/10 bg-white/5 shadow-[0_18px_40px_rgba(0,0,0,0.16)] transition-all duration-300 hover:-translate-y-2 hover:border-[#f0b620]/60 md:-skew-x-6 md:w-75"
-                aria-label={`View ${event.title}`}
-              >
-                <div className="h-full w-full md:skew-x-6">
-                  <img
-                    src={event.image}
-                    alt={event.title}
-                    className="h-full w-full object-cover grayscale contrast-125 brightness-[0.8] transition duration-500 group-hover:scale-108 group-hover:grayscale-0"
-                    loading="lazy"
-                    decoding="async"
-                  />
+            {eventsLoading ? (
+              <div className="flex gap-5">
+                {[0, 1, 2].map((item) => (
+                  <div key={item} className="h-90 w-70 shrink-0 animate-pulse rounded-[28px] bg-white/10 md:w-75" />
+                ))}
+              </div>
+            ) : cmsEvents.length === 0 ? (
+              <div className="flex min-h-40 w-full items-center justify-center rounded-[28px] border border-dashed border-white/25 bg-white/5 px-6 text-center">
+                <p className="text-sm font-bold text-white/70">
+                  {cmsError ? "Upcoming events are temporarily unavailable." : "No upcoming events at this time."}
+                </p>
+              </div>
+            ) : (
+              cmsEvents.concat(cmsEvents).map((event, index) => (
+                <Link
+                  key={`${event.id}-${index}`}
+                  to={`/events/${event.slug}`}
+                  className="group relative block h-90 w-70 shrink-0 overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-br from-[#025836] via-[#0a7a5d] to-[#013c2d] shadow-[0_18px_40px_rgba(0,0,0,0.16)] transition-all duration-300 hover:-translate-y-2 hover:border-[#f0b620]/60 md:-skew-x-6 md:w-75"
+                  aria-label={`View ${event.title}`}
+                >
                   <div className="absolute inset-0 bg-linear-to-t from-[#011d12]/85 via-[#011d12]/20 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-4 md:p-5">
+                  <div className="absolute inset-x-0 bottom-0 p-4 md:p-5 md:skew-x-6">
                     <span className="inline-flex rounded-full bg-white/10 px-2.5 py-1 text-[0.7rem] font-black uppercase tracking-[0.12em] text-white/90">
-                      {event.date}
+                      {new Intl.DateTimeFormat("en-NG", { day: "2-digit", month: "short", year: "numeric" }).format(new Date(event.startsAt))}
                     </span>
-                    <h3 className="mt-3 text-xl font-black tracking-tighter text-white transition-colors duration-300 group-hover:text-[#f0b620] md:text-2xl">
-                      {event.title}
-                    </h3>
+                    <h3 className="mt-3 text-xl font-black tracking-tighter text-white transition-colors duration-300 group-hover:text-[#f0b620] md:text-2xl">{event.title}</h3>
+                    {event.venue && <p className="mt-1 text-sm text-white/75">{event.venue}</p>}
                   </div>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              ))
+            )}
           </div>
         </section>
 
@@ -825,50 +793,45 @@ function HomePage() {
           </Reveal>
 
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {articles.map((article, index) => (
-              <Reveal
-                key={article.title}
-                direction="up"
-                delay={index * 100}
-                className="h-full"
-              >
-                <article
-                  className="card-bounce-hover group flex h-[31rem] flex-col overflow-hidden rounded-[28px] border border-[#dfe9e1] bg-white shadow-[0_16px_35px_rgba(1,68,33,0.06)] hover:border-[#025836]/40"
-                >
-                  <div className="shrink-0 overflow-hidden">
-                    <img
-                      src={article.image}
-                      alt={article.title}
-                      className="h-55 w-full object-cover transition duration-700 group-hover:scale-108"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <span className="inline-flex rounded-full bg-[#f1ffef] px-2.5 py-1 text-xs font-black uppercase tracking-[0.12em] text-[#025836]">
-                      {article.date}
-                    </span>
-                    <h3 className="mt-4 line-clamp-3 min-h-[5.25rem] text-xl font-black leading-7 tracking-[-0.04em] text-[#0b1511] transition-colors duration-300 group-hover:text-[#025836]">
-                      {article.title}
-                    </h3>
-                    <p className="mt-3 text-sm font-bold text-[#666]">
-                      {article.views} views
-                    </p>
-                    <a
-                      className="btn-bounce mt-auto inline-flex w-fit rounded-full border border-[#dfe9e1] px-4 py-2 text-sm font-extrabold uppercase tracking-[0.08em] text-[#025836] transition hover:border-[#025836] hover:bg-[#f1ffef]"
-                      href={article.link}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Read more
-                    </a>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+            {articlesLoading ? (
+              <div className="grid w-full gap-6 md:grid-cols-2 xl:grid-cols-3">
+                {[0, 1, 2].map((item) => (
+                  <div key={item} className="h-[31rem] animate-pulse rounded-[28px] border border-[#dfe9e1] bg-[#eef3ef]" />
+                ))}
+              </div>
+            ) : cmsArticles.length === 0 ? (
+              <div className="flex min-h-52 w-full items-center justify-center rounded-[28px] border border-dashed border-[#dfe9e1] bg-[#f8fbf8] px-6 text-center">
+                <p className="text-sm font-bold text-[#607069]">
+                  {cmsError ? "News and articles are temporarily unavailable." : "No published articles available yet."}
+                </p>
+              </div>
+            ) : (
+              cmsArticles.map((article, index) => (
+                <Reveal key={article.id} direction="up" delay={index * 100} className="h-full">
+                  <article className="card-bounce-hover group flex h-[31rem] flex-col overflow-hidden rounded-[28px] border border-[#dfe9e1] bg-white shadow-[0_16px_35px_rgba(1,68,33,0.06)] hover:border-[#025836]/40">
+                    <div className="flex flex-1 flex-col p-5">
+                      <span className="inline-flex rounded-full bg-[#f1ffef] px-2.5 py-1 text-xs font-black uppercase tracking-[0.12em] text-[#025836]">
+                        {article.publishedAt
+                          ? new Intl.DateTimeFormat("en-NG", { day: "2-digit", month: "short", year: "numeric" }).format(new Date(article.publishedAt))
+                          : "Recently published"}
+                      </span>
+                      <h3 className="mt-4 line-clamp-3 min-h-[5.25rem] text-xl font-black leading-7 tracking-[-0.04em] text-[#0b1511]">{article.title}</h3>
+                      {article.excerpt && <p className="mt-3 line-clamp-4 text-sm leading-6 text-[#666]">{article.excerpt}</p>}
+                      <Link to={`/articles/${article.slug}`} className="btn-bounce mt-auto inline-flex w-fit rounded-full border border-[#dfe9e1] px-4 py-2 text-sm font-extrabold uppercase tracking-[0.08em] text-[#025836] transition hover:border-[#025836] hover:bg-[#f1ffef]">
+                        Read more
+                      </Link>
+                    </div>
+                  </article>
+                </Reveal>
+              ))
+            )}
           </div>
         </section>
       </main>
+
+      <Reveal direction="up" duration={800}>
+        <MembershipSection />
+      </Reveal>
 
       {/* ========================================================
           SPONSORS CAROUSEL: directly before the footer

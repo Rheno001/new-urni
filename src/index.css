@@ -43,27 +43,6 @@ img {
 
 button {
   border: none;
-  cursor: pointer;
-}
-
-.urni-brand-cursor * {
-  cursor: inherit !important;
-}
-
-.urni-brand-cursor input,
-.urni-brand-cursor textarea,
-.urni-brand-cursor [contenteditable="true"] {
-  cursor: text !important;
-}
-
-.urni-brand-cursor a,
-.urni-brand-cursor button,
-.urni-brand-cursor select,
-.urni-brand-cursor summary,
-.urni-brand-cursor [role="button"],
-.urni-brand-cursor input[type="button"],
-.urni-brand-cursor input[type="submit"] {
-  cursor: pointer !important;
 }
 
 /* ========================================================

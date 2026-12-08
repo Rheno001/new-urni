@@ -4,7 +4,6 @@ import { Footer } from "./components/landing/Footer/Footer";
 import { Navbar } from "./components/landing/Navbar/Navbar";
 import { Reveal } from "./components/animations/ScrollReveal";
 import { CommunityGallerySection } from "./components/landing/CommunityGallerySection";
-import cursorIcon from "./assets/URNI LOGO - ICON.svg";
 import fopSchoolVisit from "./assets/FOP_school_visit.webp";
 import kujeOutreach from "./assets/Kuje-Correctional-Centre.png";
 import noveltyMatchPhoto from "./assets/URNI-Noveltymatch.png";
@@ -557,10 +556,7 @@ export function ProgrammesPage() {
       : projects.filter((project) => project.category === activeCategory);
 
   return (
-    <div
-      className="urni-brand-cursor w-full overflow-x-clip bg-white text-[#173c2e]"
-      style={{ cursor: `url(${cursorIcon}) 8 8, auto` }}
-    >
+    <div className="w-full overflow-x-clip bg-white text-[#173c2e]">
       <Navbar overlapsHero />
 
       <main>
@@ -794,10 +790,7 @@ export function RiseUpPatriotsSeriesPage() {
   );
 
   return (
-    <div
-      className="urni-brand-cursor w-full overflow-x-clip bg-white text-[#173c2e]"
-      style={{ cursor: `url(${cursorIcon}) 8 8, auto` }}
-    >
+    <div className="w-full overflow-x-clip bg-white text-[#173c2e]">
       <Navbar />
 
       <main>
@@ -890,10 +883,7 @@ export function ProgrammeDetailPage() {
 
   if (!programme) {
     return (
-      <div
-        className="urni-brand-cursor flex min-h-screen flex-col bg-white text-[#173c2e]"
-        style={{ cursor: `url(${cursorIcon}) 8 8, auto` }}
-      >
+      <div className="flex min-h-screen flex-col bg-white text-[#173c2e]">
         <Navbar />
         <main className="mx-auto flex w-full max-w-[1240px] flex-1 flex-col justify-center px-5 py-20 sm:px-8 lg:px-12">
           <p className="text-xs font-black uppercase tracking-[0.16em] text-[#987222]">
@@ -921,10 +911,7 @@ export function ProgrammeDetailPage() {
     { label: "Theme", value: programme.theme },
   ].filter((fact): fact is { label: string; value: string } => Boolean(fact.value));
   return (
-    <div
-      className="urni-brand-cursor w-full overflow-x-clip bg-white text-[#173c2e]"
-      style={{ cursor: `url(${cursorIcon}) 8 8, auto` }}
-    >
+    <div className="w-full overflow-x-clip bg-white text-[#173c2e]">
       <Navbar />
 
       <main>

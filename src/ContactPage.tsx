@@ -8,7 +8,6 @@ import {
   MapPinIcon,
   PhoneIcon,
 } from "./components/landing/shared/icons";
-import cursorIcon from "./assets/URNI LOGO - ICON.svg";
 import type { ContactOfficeLocation } from "./components/landing/ContactLocationsMap";
 
 type OfficeLocation = ContactOfficeLocation & { directionsUrl: string };
@@ -104,10 +103,7 @@ export function ContactPage() {
   };
 
   return (
-    <div
-      className="urni-brand-cursor min-h-screen w-full overflow-x-clip bg-white text-[#173c2e]"
-      style={{ cursor: `url(${cursorIcon}) 8 8, auto` }}
-    >
+    <div className="min-h-screen w-full overflow-x-clip bg-white text-[#173c2e]">
       <Navbar items={navItems} overlapsHero />
 
       <main>

@@ -2,7 +2,6 @@ import { useState, type FormEvent } from "react";
 import { Footer } from "./components/landing/Footer/Footer";
 import { Navbar } from "./components/landing/Navbar/Navbar";
 import { Reveal } from "./components/animations/ScrollReveal";
-import cursorIcon from "./assets/URNI LOGO - ICON.svg";
 import volunteerImage from "./assets/volunteer-hero.webp";
 import communityImage from "./assets/About-hero-2.webp";
 import outreachImage from "./assets/Visit to WASSSA camp.png";
@@ -64,10 +63,7 @@ export function VolunteerPage() {
   };
 
   return (
-    <div
-      className="urni-brand-cursor w-full overflow-x-clip bg-white text-[#173c2e]"
-      style={{ cursor: `url(${cursorIcon}) 8 8, auto` }}
-    >
+    <div className="w-full overflow-x-clip bg-white text-[#173c2e]">
       <Navbar overlapsHero ctaLabel="Contact us" ctaHref="/contact" />
 
       <main>

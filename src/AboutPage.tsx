@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { Footer } from "./components/landing/Footer/Footer";
 import { Navbar } from "./components/landing/Navbar/Navbar";
 import { Reveal } from "./components/animations/ScrollReveal";
-import cursorIcon from "./assets/URNI LOGO - ICON.svg";
 import nigeriaMap from "./assets/Nigeria Map.png";
 import aboutStory from "./assets/About-us-2.jpg";
 import abdulkadirImage from "./assets/Mr-Abdul.png";
@@ -160,10 +159,7 @@ export function AboutPage() {
   }, []);
 
   return (
-    <div
-      className="urni-brand-cursor w-full overflow-x-clip bg-white text-[#333]"
-      style={{ cursor: `url(${cursorIcon}) 8 8, auto` }}
-    >
+    <div className="w-full overflow-x-clip bg-white text-[#333]">
       <Navbar overlapsHero />
 
       <main>

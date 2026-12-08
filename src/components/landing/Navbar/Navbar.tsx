@@ -21,13 +21,15 @@ type NavbarProps = {
   ctaLabel?: string
   ctaHref?: string
   overlapsHero?: boolean
+  onSearchClick?: () => void
 }
 
 export function Navbar({
   items = ['Home', 'About Us', 'What We Do', 'Gallery', 'Contact Us'],
-  ctaLabel = 'Volunteer',
-  ctaHref = '/volunteer',
+  ctaLabel = 'Donate',
+  ctaHref = 'https://www.unveilingnigeria.ng/donate',
   overlapsHero = false,
+  onSearchClick,
 }: NavbarProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
@@ -53,6 +55,16 @@ export function Navbar({
       </nav>
 
       <div className="hidden items-center justify-end gap-2.5 lg:flex">
+        {onSearchClick && (
+          <button
+            type="button"
+            onClick={onSearchClick}
+            aria-label="Search site"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#014421]/15 bg-[#f1ffef] text-base text-[#014421] transition hover:bg-[#e1f7df]"
+          >
+            🔍
+          </button>
+        )}
         <Link to={ctaHref} className="btn-bounce inline-flex items-center justify-center rounded-full bg-linear-to-b from-[#ffd700] to-[#e0b700] px-5 py-2 text-[0.75rem] font-black uppercase tracking-wider text-[#014421] shadow-[0_4px_14px_rgba(255,215,0,0.35)] transition-all sm:px-6 sm:text-sm">
           {ctaLabel}
         </Link>
