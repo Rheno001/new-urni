@@ -26,15 +26,9 @@ type NavbarProps = {
 }
 
 export function Navbar({
-<<<<<<< HEAD
-  items = ['Home', 'About Us', 'What We Do', 'Gallery', 'Contact Us'],
-  ctaLabel = 'Donate',
-  ctaHref = 'https://www.unveilingnigeria.ng/donate',
-=======
   items = ['Home', 'About Us', 'What We Do', 'Article', 'Gallery', 'Contact Us'],
   ctaLabel = 'Membership',
   ctaHref = '/membership',
->>>>>>> fce57cede20078f2320d9d7f0c174f91cd999105
   overlapsHero = false,
   onSearchClick,
 }: NavbarProps) {

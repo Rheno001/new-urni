@@ -36,6 +36,7 @@ img {
 }
 
 @layer base {
+
   button,
   input,
   img {
@@ -45,10 +46,7 @@ img {
 
 button {
   border: none;
-<<<<<<< HEAD
-=======
   cursor: pointer;
->>>>>>> fce57cede20078f2320d9d7f0c174f91cd999105
 }
 
 /* ========================================================
@@ -59,6 +57,7 @@ button {
   0% {
     transform: translate3d(0, 0, 0);
   }
+
   100% {
     transform: translate3d(-33.333%, 0, 0);
   }
@@ -68,6 +67,7 @@ button {
   0% {
     transform: translate3d(0, 0, 0);
   }
+
   100% {
     transform: translate3d(-33.333%, 0, 0);
   }
@@ -77,58 +77,76 @@ button {
   0% {
     transform: translate3d(-33.333%, 0, 0);
   }
+
   100% {
     transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes floatSlow {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate3d(0, 0, 0) rotate(0deg);
   }
+
   50% {
     transform: translate3d(0, -12px, 0) rotate(1.5deg);
   }
 }
 
 @keyframes floatDelayed {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate3d(0, 0, 0) rotate(0deg);
   }
+
   50% {
     transform: translate3d(0, -14px, 0) rotate(-2deg);
   }
 }
 
 @keyframes bounceGentle {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-9px);
   }
 }
 
 @keyframes bouncePlayful {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0) scale(1);
   }
+
   30% {
     transform: translateY(-14px) scale(1.04);
   }
+
   50% {
     transform: translateY(0) scale(0.98);
   }
+
   70% {
     transform: translateY(-6px) scale(1.02);
   }
 }
 
 @keyframes pulseSoft {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: scale(1);
     opacity: 0.95;
   }
+
   50% {
     transform: scale(1.05);
     opacity: 1;
@@ -140,43 +158,55 @@ button {
     background-position: -200% 0;
   }
 
-  @keyframes donationHeroDrift {
-    0%, 100% {
-      transform: scale(1.035) translate3d(0, 0, 0);
-    }
-    50% {
-      transform: scale(1.075) translate3d(-0.45%, -0.8%, 0);
-    }
-  }
-
-  @keyframes donationOrbFloat {
-    0%, 100% {
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-    50% {
-      transform: translate3d(18px, -24px, 0) scale(1.08);
-    }
-  }
-
-  @keyframes donationArrowNudge {
-    0%, 100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(5px);
-    }
-  }
-
-  @keyframes donationButtonShine {
-    0% {
-      transform: translateX(-180%) skewX(-18deg);
-    }
-    55%, 100% {
-      transform: translateX(260%) skewX(-18deg);
-    }
-  }
   100% {
     background-position: 200% 0;
+  }
+}
+
+@keyframes donationHeroDrift {
+
+  0%,
+  100% {
+    transform: scale(1.035) translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: scale(1.075) translate3d(-0.45%, -0.8%, 0);
+  }
+}
+
+@keyframes donationOrbFloat {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(18px, -24px, 0) scale(1.08);
+  }
+}
+
+@keyframes donationArrowNudge {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes donationButtonShine {
+  0% {
+    transform: translateX(-180%) skewX(-18deg);
+  }
+
+  55%,
+  100% {
+    transform: translateX(260%) skewX(-18deg);
   }
 }
 
@@ -191,6 +221,7 @@ button {
     opacity: 0.65;
     transform: scale(0.65);
   }
+
   100% {
     opacity: 0;
     transform: scale(2.3);
@@ -202,6 +233,7 @@ button {
     opacity: 0;
     filter: saturate(0.78) brightness(0.9);
   }
+
   to {
     opacity: 1;
     filter: saturate(1) brightness(1);
@@ -213,6 +245,7 @@ button {
     opacity: 0;
     transform: translateY(-12px) rotate(-45deg) scale(0.72);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) rotate(-45deg) scale(1);
@@ -220,10 +253,12 @@ button {
 }
 
 @keyframes membershipPassportFloat {
+
   0%,
   100% {
     transform: translate(-50%, -50%) perspective(1000px) rotateY(-8deg) rotateZ(-3deg);
   }
+
   50% {
     transform: translate(-50%, calc(-50% - 12px)) perspective(1000px) rotateY(-3deg) rotateZ(-1deg);
   }
@@ -236,24 +271,29 @@ button {
 }
 
 @keyframes membershipTokenFloat {
+
   0%,
   100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-8px);
   }
 }
 
 @keyframes membershipPassportSheen {
+
   0%,
   30% {
     transform: translateX(-160%) skewX(-18deg);
     opacity: 0;
   }
+
   38% {
     opacity: 0.65;
   }
+
   56%,
   100% {
     transform: translateX(420%) skewX(-18deg);
@@ -299,7 +339,7 @@ button {
   animation: contactMapPinPulse 2.2s ease-out infinite;
 }
 
-.urni-office-pin > span {
+.urni-office-pin>span {
   transform: rotate(45deg);
   font-size: 0.62rem;
   font-weight: 900;
@@ -360,12 +400,10 @@ button {
 .community-gallery-center {
   width: min(100%, 700px);
   padding: 2rem 1rem;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(248, 249, 248, 0.97) 0%,
-    rgba(248, 249, 248, 0.92) 58%,
-    rgba(248, 249, 248, 0) 100%
-  );
+  background: radial-gradient(ellipse at center,
+      rgba(248, 249, 248, 0.97) 0%,
+      rgba(248, 249, 248, 0.92) 58%,
+      rgba(248, 249, 248, 0) 100%);
 }
 
 .community-gallery-photos {
@@ -496,6 +534,7 @@ button {
 }
 
 @media (min-width: 641px) {
+
   .community-gallery-section--hero,
   .community-gallery-section--hero .community-gallery-stage {
     min-height: calc(100svh + 1.125rem);

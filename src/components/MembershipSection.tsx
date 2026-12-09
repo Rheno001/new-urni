@@ -1,19 +1,47 @@
-import { useState, type FormEvent } from "react";
-import { submitMembership, type MembershipPayload } from "../services/api";
+import { useEffect, useState, type FormEvent } from "react";
+import {
+  fetchDirectoryStates,
+  submitMembership,
+  type DirectoryState,
+  type MembershipPayload,
+} from "../services/api";
 
 export function MembershipSection() {
+  const [states, setStates] = useState<DirectoryState[]>([]);
+  const [statesLoading, setStatesLoading] = useState(true);
   const [form, setForm] = useState<MembershipPayload>({
     name: "",
     email: "",
     phone: "",
     dateOfBirth: "",
-    stateId: "st_la",
+    stateId: "",
     guardianName: "",
     guardianEmail: "",
     guardianConsent: false,
     messageOptIn: true,
     newsletterFrequency: "MONTHLY",
   });
+
+  useEffect(() => {
+    let active = true;
+    fetchDirectoryStates()
+      .then((list) => {
+        if (!active) return;
+        setStates(list);
+        if (list.length > 0) {
+          setForm((prev) => ({ ...prev, stateId: prev.stateId || list[0].id }));
+        }
+      })
+      .catch(() => {
+        if (active) setStates([]);
+      })
+      .finally(() => {
+        if (active) setStatesLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<{
@@ -132,16 +160,27 @@ export function MembershipSection() {
 
           <div>
             <label className="mb-1.5 block text-xs font-black uppercase tracking-wider text-[#025836]">
-              State ID *
+              State *
             </label>
-            <input
-              type="text"
+            <select
               required
               value={form.stateId}
               onChange={(e) => setForm({ ...form, stateId: e.target.value })}
-              placeholder="st_la"
-              className="w-full rounded-2xl border border-[#dfe9e1] bg-[#f9fdf9] px-4 py-3 text-sm font-bold text-[#0b1511] focus:border-[#025836] focus:outline-none"
-            />
+              disabled={statesLoading}
+              className="w-full rounded-2xl border border-[#dfe9e1] bg-[#f9fdf9] px-4 py-3 text-sm font-bold text-[#0b1511] focus:border-[#025836] focus:outline-none disabled:opacity-60"
+            >
+              {statesLoading ? (
+                <option value="">Loading states...</option>
+              ) : states.length > 0 ? (
+                states.map((st) => (
+                  <option key={st.id} value={st.id}>
+                    {st.name} ({st.code})
+                  </option>
+                ))
+              ) : (
+                <option value="st_la">Lagos (LA)</option>
+              )}
+            </select>
           </div>
 
           <div>

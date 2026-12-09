@@ -66,6 +66,25 @@ export interface EventRegistrationPayload {
   answers?: Record<string, string>;
 }
 
+export interface DirectoryState {
+  id: string;
+  name: string;
+  code: string;
+  summary?: string;
+  facts?: {
+    capital?: string;
+  };
+}
+
+export async function fetchDirectoryStates(): Promise<DirectoryState[]> {
+  const res = await fetch(`${API_BASE_URL}/directory/states`);
+  if (!res.ok) {
+    throw new Error(`Failed to load states (${res.status})`);
+  }
+  const json = await res.json();
+  return Array.isArray(json.data) ? json.data : [];
+}
+
 export interface MembershipPayload {
   name: string;
   email: string;
