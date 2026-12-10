@@ -1,6 +1,6 @@
 const API_BASE_URL = (
   import.meta.env.VITE_CMS_API_URL as string | undefined
-)?.replace(/\/$/, "") || "http://localhost:5000/api/v1";
+)?.replace(/\/$/, "") || "https://urni-backend.pxxl.pro/api/v1";
 
 export type CmsArticle = {
   id: string;
@@ -35,4 +35,6 @@ export const listPublishedArticles = () =>
   getJson<{ success: boolean; data: CmsArticle[] }>("/content/articles");
 
 export const listUpcomingEvents = () =>
-  getJson<{ success: boolean; data: CmsEvent[] }>("/events");
+  getJson<{ success: boolean; data: CmsEvent[] }>(
+    "/events?limit=20&cursor=&timeframe=upcoming"
+  );

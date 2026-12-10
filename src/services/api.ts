@@ -1,5 +1,5 @@
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api/v1";
+  import.meta.env.VITE_API_BASE_URL || "https://urni-backend.pxxl.pro/api/v1";
 
 export interface SearchArticle {
   id: string;
@@ -128,7 +128,9 @@ export async function fetchPublicArticles(): Promise<PublicArticle[]> {
 }
 
 export async function fetchUpcomingEvents(): Promise<PublicEvent[]> {
-  const res = await fetch(`${API_BASE_URL}/events`);
+  const res = await fetch(
+    `${API_BASE_URL}/events?limit=20&cursor=&timeframe=upcoming`
+  );
   if (!res.ok) {
     throw new Error(`Failed to load events (${res.status})`);
   }
