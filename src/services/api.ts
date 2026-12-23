@@ -270,3 +270,50 @@ export async function submitMembership(payload: MembershipPayload) {
  }
  return json;
 }
+
+export interface GalleryItem {
+  id: string;
+  sectionId: string;
+  title: string;
+  caption?: string;
+  mediaType: "IMAGE" | "VIDEO" | string;
+  sourceType: "UPLOAD" | "LINK" | string;
+  mediaId?: string | null;
+  externalUrl?: string | null;
+  url: string;
+  thumbnailUrl?: string;
+  credit?: string;
+  sortOrder: number;
+  isPublished: boolean;
+}
+
+export interface GallerySection {
+  id: string;
+  title: string;
+  slug: string;
+  description?: string;
+  status: string;
+  sortOrder: number;
+  coverMediaId?: string | null;
+  coverUrl?: string;
+  itemCount: number;
+  items: GalleryItem[];
+}
+
+export async function fetchGallerySections(limit = 50): Promise<GallerySection[]> {
+  const res = await fetch(`${API_BASE_URL}/gallery?limit=${limit}`);
+  if (!res.ok) {
+    throw new Error(`Failed to load gallery (${res.status})`);
+  }
+  const json = await res.json();
+  return Array.isArray(json.data) ? json.data : [];
+}
+
+export async function fetchGallerySectionBySlug(slug: string): Promise<GallerySection> {
+  const res = await fetch(`${API_BASE_URL}/gallery/${encodeURIComponent(slug)}`);
+  if (!res.ok) {
+    throw new Error(`Failed to load gallery section (${res.status})`);
+  }
+  const json = await res.json();
+  return json.data;
+}

@@ -5,10 +5,9 @@ import { Reveal } from "./components/animations/ScrollReveal";
 import { CommunityGallerySection } from "./components/landing/CommunityGallerySection";
 import { type CommunityGalleryMoment } from "./components/landing/communityGalleryMoments";
 import {
- fetchMediaAssets,
- fetchMediaFolders,
- type MediaFolder,
-} from "./services/media";
+  fetchGallerySections,
+  type GallerySection,
+} from "./services/api";
 
 type GalleryPhoto = CommunityGalleryMoment & {
  id: string;
@@ -18,7 +17,7 @@ type GalleryPhoto = CommunityGalleryMoment & {
 const INITIAL_PHOTO_COUNT = 12;
 
 export function GalleryPage() {
- const [folders, setFolders] = useState<MediaFolder[]>([]);
+ const [sections, setSections] = useState<GallerySection[]>([]);
  const [galleryPhotos, setGalleryPhotos] = useState<GalleryPhoto[]>([]);
  const [activeFilter, setActiveFilter] = useState("All moments");
  const [visibleCount, setVisibleCount] = useState(INITIAL_PHOTO_COUNT);
@@ -31,49 +30,45 @@ export function GalleryPage() {
  let active = true;
 
  async function loadMedia() {
- setIsLoading(true);
- setLoadError("");
- try {
- const mediaFolders = await fetchMediaFolders();
- if (!active) return;
- setFolders(mediaFolders);
+      setIsLoading(true);
+      setLoadError("");
+      try {
+        const gallerySections = await fetchGallerySections(50);
+        if (!active) return;
+        const sortedSections = [...gallerySections].sort((a, b) => a.sortOrder - b.sortOrder);
+        setSections(sortedSections);
 
- const assetLists = await Promise.all(
- mediaFolders.map(async (folder) => ({
- folder,
- assets: await fetchMediaAssets(folder.id),
- })),
- );
- if (!active) return;
+        const photos = sortedSections.flatMap((section) =>
+          (section.items || [])
+            .slice()
+            .sort((a, b) => a.sortOrder - b.sortOrder)
+            .map((item) => ({
+              id: item.id,
+              src: item.thumbnailUrl || item.url || section.coverUrl || "",
+              fullSrc: item.url || item.externalUrl || item.thumbnailUrl || "",
+              alt: item.title || section.title,
+              caption: item.caption || section.description || section.title,
+              category: section.title,
+            })),
+        );
+        setGalleryPhotos(photos);
+      } catch (error) {
+        if (active) {
+          setLoadError(error instanceof Error ? error.message : "Unable to load gallery media");
+          setGalleryPhotos([]);
+        }
+      } finally {
+        if (active) setIsLoading(false);
+      }
+    }
 
- const photos = assetLists.flatMap(({ folder, assets }) =>
- assets.map((asset) => ({
- id: asset.id,
- src: asset.thumbnailUrl || asset.url,
- fullSrc: asset.url,
- alt: asset.filename.replace(/[_-]/g, " ").replace(/\.[^.]+$/, "") || folder.name,
- caption: folder.name,
- category: folder.name,
- })),
- );
- setGalleryPhotos(photos);
- } catch (error) {
- if (active) {
- setLoadError(error instanceof Error ? error.message : "Unable to load gallery media");
- setGalleryPhotos([]);
- }
- } finally {
- if (active) setIsLoading(false);
- }
- }
-
- loadMedia();
+    loadMedia();
  return () => {
  active = false;
  };
  }, []);
 
- const filters = ["All moments", ...folders.map((folder) => folder.name)];
+ const filters = ["All moments", ...sections.map((section) => section.title)];
 
  const filteredPhotos = useMemo(
  () =>
