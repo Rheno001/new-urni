@@ -8,7 +8,7 @@ import {
 import {
  type CommunityGalleryMoment,
 } from "./communityGalleryMoments";
-import { fetchMediaAssets } from "../../services/media";
+import { fetchRandomGalleryItems } from "../../services/api";
 
 type FlightCard = {
  element: HTMLButtonElement;
@@ -119,18 +119,15 @@ export function CommunityGallerySection({
  if (moments && moments.length > 0) return;
 
  let active = true;
- fetchMediaAssets()
+ fetchRandomGalleryItems(12, "IMAGE")
  .then((assets) => {
  if (!active) return;
  setApiMoments(
  assets.map((asset) => ({
  src: asset.thumbnailUrl || asset.url,
  fullSrc: asset.url,
- alt:
- asset.filename
- .replace(/[_-]/g, " ")
- .replace(/\.[^.]+$/, "") || "URNI media",
- caption: asset.folder?.name || asset.filename,
+ alt: asset.title || "URNI media",
+ caption: asset.caption || asset.title || "URNI Gallery Moment",
  })),
  );
  })

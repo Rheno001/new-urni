@@ -317,3 +317,23 @@ export async function fetchGallerySectionBySlug(slug: string): Promise<GallerySe
   const json = await res.json();
   return json.data;
 }
+
+export async function fetchRandomGalleryItems(
+  limit = 12,
+  mediaType: "IMAGE" | "VIDEO" = "IMAGE",
+  section?: string
+): Promise<GalleryItem[]> {
+  const params = new URLSearchParams({
+    limit: String(limit),
+    mediaType,
+  });
+  if (section) {
+    params.set("section", section);
+  }
+  const res = await fetch(`${API_BASE_URL}/gallery/random?${params.toString()}`);
+  if (!res.ok) {
+    throw new Error(`Failed to load random gallery items (${res.status})`);
+  }
+  const json = await res.json();
+  return Array.isArray(json.data) ? json.data : [];
+}
