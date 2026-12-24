@@ -104,6 +104,4 @@ export const getArticleBySlug = (slug: string) =>
   );
 
 export const listUpcomingEvents = () =>
- getJson<{ success: boolean; data: CmsEvent[] }>(
- "/events?limit=20&cursor=&timeframe=upcoming"
- );
+ getJson<{ success: boolean; data: CmsEvent[] }>("/events");

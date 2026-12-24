@@ -314,7 +314,15 @@ function HomePage() {
  .catch(() => { if (active) setCmsError(true); })
  .finally(() => { if (active) setArticlesLoading(false); });
  listUpcomingEvents()
- .then((response) => { if (active) setCmsEvents(response.data ?? []); })
+ .then((response) => {
+  if (!active) return;
+  const now = Date.now();
+  const upcoming = (response.data ?? []).filter((event) => {
+   const endTime = Date.parse(event.endsAt ?? event.startsAt);
+   return !Number.isNaN(endTime) && endTime >= now;
+  });
+  setCmsEvents(upcoming);
+ })
  .catch(() => { if (active) setCmsError(true); })
  .finally(() => { if (active) setEventsLoading(false); });
  return () => { active = false; };
@@ -813,7 +821,7 @@ function HomePage() {
  : "Recently published"}
  </span>
  <h3 className="mt-4 line-clamp-3 min-h-[5.25rem] text-xl font-black leading-7 tracking-[-0.04em] text-[#0b1511]">{article.title}</h3>
- {article.excerpt && <p className="mt-3 line-clamp-4 text-sm leading-6 text-[#666]">{article.excerpt}</p>}
+ {(article.summary || article.excerpt) && <p className="mt-3 line-clamp-4 text-sm leading-6 text-[#666]">{article.summary || article.excerpt}</p>}
  <Link to={`/articles/${article.slug}`} className="btn-bounce mt-auto inline-flex w-fit rounded-full border border-[#dfe9e1] px-4 py-2 text-sm font-extrabold uppercase tracking-[0.08em] text-[#025836] transition hover:border-[#025836] hover:bg-[#f1ffef]">
  Read more
  </Link>
