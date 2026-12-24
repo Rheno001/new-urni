@@ -169,7 +169,7 @@ export async function fetchMediaItems(folderId?: string): Promise<MediaItem[]> {
 }
 
 export async function fetchPublicArticles(): Promise<PublicArticle[]> {
- const res = await fetch(`${API_BASE_URL}/content/articles`);
+ const res = await fetch(`${API_BASE_URL}/content/articles?limit=20`);
  if (!res.ok) {
  throw new Error(`Failed to load articles (${res.status})`);
  }

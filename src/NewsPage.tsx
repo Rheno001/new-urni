@@ -1,10 +1,10 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import { Footer } from "./components/landing/Footer/Footer"
 import { Navbar } from "./components/landing/Navbar/Navbar"
 import { Reveal } from "./components/animations/ScrollReveal"
 import pressConferenceImage from "./assets/news3.png"
-import { newsArticles } from "./newsArticles"
+import { listPublishedArticles, type CmsArticle } from "./services/cms"
 
 const navItems = [
  "Home",
@@ -15,16 +15,73 @@ const navItems = [
  "Contact Us",
 ]
 
-const orderedArticles = [...newsArticles].sort(
- (first, second) => Date.parse(second.date) - Date.parse(first.date),
-)
+function formatPublishedDate(value?: string) {
+ if (!value) return "Recent"
+ const parsed = new Date(value)
+ if (Number.isNaN(parsed.getTime())) return value
+ return new Intl.DateTimeFormat("en-NG", {
+  day: "2-digit",
+  month: "short",
+  year: "numeric",
+ }).format(parsed)
+}
 
 export function NewsPage() {
+ const [articles, setArticles] = useState<CmsArticle[]>([])
+ const [loading, setLoading] = useState(true)
+ const [loadingMore, setLoadingMore] = useState(false)
+ const [error, setError] = useState<string | null>(null)
+ const [nextCursor, setNextCursor] = useState<string | undefined>(undefined)
+ const [hasMore, setHasMore] = useState(false)
  const [searchQuery, setSearchQuery] = useState("")
+
+ useEffect(() => {
+  let active = true
+  setLoading(true)
+  setError(null)
+  listPublishedArticles()
+   .then((response) => {
+    if (!active) return
+    setArticles(response.data ?? [])
+    setNextCursor(response.pagination?.nextCursor)
+    setHasMore(Boolean(response.pagination?.hasMore && response.pagination?.nextCursor))
+   })
+   .catch((err: unknown) => {
+    if (!active) return
+    setError(err instanceof Error ? err.message : "Failed to load articles.")
+   })
+   .finally(() => {
+    if (active) setLoading(false)
+   })
+  return () => {
+   active = false
+  }
+ }, [])
+
+ const handleLoadMore = () => {
+  if (!nextCursor || loadingMore) return
+  setLoadingMore(true)
+  listPublishedArticles(nextCursor)
+   .then((response) => {
+    setArticles((prev) => [...prev, ...(response.data ?? [])])
+    setNextCursor(response.pagination?.nextCursor)
+    setHasMore(Boolean(response.pagination?.hasMore && response.pagination?.nextCursor))
+   })
+   .catch((err: unknown) => {
+    setError(err instanceof Error ? err.message : "Failed to load more articles.")
+   })
+   .finally(() => {
+    setLoadingMore(false)
+   })
+ }
+
  const normalizedQuery = searchQuery.trim().toLocaleLowerCase()
- const matchingArticles = orderedArticles.filter((article) =>
- `${article.title} ${article.date}`.toLocaleLowerCase().includes(normalizedQuery),
- )
+ const matchingArticles = articles.filter((article) => {
+  const dateLabel = formatPublishedDate(article.publishedAt)
+  return `${article.title} ${article.summary ?? article.excerpt ?? ""} ${dateLabel}`
+   .toLocaleLowerCase()
+   .includes(normalizedQuery)
+ })
  const featuredArticle = matchingArticles[0]
  const otherArticles = matchingArticles.slice(1)
 
@@ -184,7 +241,7 @@ export function NewsPage() {
  className="relative block min-h-[280px] overflow-hidden bg-[#dfe9e1] sm:min-h-[380px] lg:min-h-full"
  >
  <img
- src={featuredArticle.image}
+ src={featuredArticle.cover?.url || featuredArticle.cover?.thumbnailUrl || pressConferenceImage}
  alt=""
  className="absolute inset-0 h-full w-full object-cover transition duration-1000 group-hover:scale-105"
  loading="lazy"
@@ -196,7 +253,7 @@ export function NewsPage() {
  Featured story
  </span>
  <span className="absolute bottom-5 left-5 text-xs font-extrabold uppercase tracking-[0.16em] text-white/80 sm:bottom-7 sm:left-7">
- {featuredArticle.date}
+ {formatPublishedDate(featuredArticle.publishedAt)}
  </span>
  </Link>
  <div className="relative flex flex-col justify-center overflow-hidden p-7 sm:p-10 lg:p-12">
@@ -205,13 +262,18 @@ export function NewsPage() {
  </span>
  <div className="relative">
  <p className="text-xs font-black uppercase tracking-[0.2em] text-[#0a7a5d]">
- URNI announcement
+ {featuredArticle.category?.name ?? "URNI announcement"}
  </p>
  <h3 className="mt-5 text-3xl font-black leading-[1.08] tracking-[-0.055em] text-[#0c1914] sm:text-4xl">
  {featuredArticle.title}
  </h3>
+ {(featuredArticle.summary || featuredArticle.excerpt) && (
+ <p className="mt-4 line-clamp-3 text-sm leading-6 text-[#53665b]">
+ {featuredArticle.summary || featuredArticle.excerpt}
+ </p>
+ )}
  <p className="mt-5 text-sm font-semibold text-[#738078]">
- {Number(featuredArticle.views).toLocaleString()} reads
+ {(featuredArticle.viewCount ?? 0).toLocaleString()} reads
  </p>
  <Link
  to={`/news/${featuredArticle.slug}`}
@@ -243,7 +305,7 @@ export function NewsPage() {
 
  <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
  {otherArticles.map((article, index) => (
- <Reveal key={article.title} direction="up" delay={index * 70} className="h-full">
+ <Reveal key={article.id} direction="up" delay={index * 70} className="h-full">
  <article className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-[#e5e9e3] bg-white transition duration-300 hover:-translate-y-1 hover:border-[#0a7a5d]/35 hover:shadow-[0_24px_55px_rgba(17,48,34,0.11)]">
  <Link
  to={`/news/${article.slug}`}
@@ -251,24 +313,29 @@ export function NewsPage() {
  className="relative block aspect-[1.55/1] overflow-hidden bg-[#e6ece7]"
  >
  <img
- src={article.image}
+ src={article.cover?.url || article.cover?.thumbnailUrl || pressConferenceImage}
  alt=""
  className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
  loading="lazy"
  decoding="async"
  />
  <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-[0.65rem] font-black uppercase tracking-[0.14em] text-[#0a684d] backdrop-blur">
- URNI news
+ {article.category?.name ?? "URNI news"}
  </span>
  </Link>
  <div className="flex flex-1 flex-col p-5 sm:p-6">
  <div className="flex items-center justify-between gap-3 text-[0.68rem] font-extrabold uppercase tracking-[0.12em] text-[#78867e]">
- <time>{article.date}</time>
- <span>{Number(article.views).toLocaleString()} reads</span>
+ <time>{formatPublishedDate(article.publishedAt)}</time>
+ <span>{(article.viewCount ?? 0).toLocaleString()} reads</span>
  </div>
  <h3 className="mt-4 line-clamp-3 text-xl font-black leading-[1.22] tracking-[-0.04em] text-[#132019] transition-colors group-hover:text-[#0a7a5d]">
  {article.title}
  </h3>
+ {(article.summary || article.excerpt) && (
+ <p className="mt-3 line-clamp-2 text-sm leading-6 text-[#607168]">
+ {article.summary || article.excerpt}
+ </p>
+ )}
  <Link
  to={`/news/${article.slug}`}
  className="mt-6 inline-flex w-fit items-center gap-2 border-b border-[#a7c7b5] pb-1 text-xs font-black uppercase tracking-[0.12em] text-[#0a684d] transition-all hover:gap-3 hover:border-[#0a684d]"
@@ -282,7 +349,32 @@ export function NewsPage() {
  </div>
  </>
  )}
+ {hasMore && (
+ <div className="mt-10 flex justify-center">
+ <button
+ type="button"
+ onClick={handleLoadMore}
+ disabled={loadingMore}
+ className="btn-bounce inline-flex items-center gap-2 rounded-full border border-[#0a7a5d] bg-white px-6 py-3 text-sm font-black text-[#0a7a5d] transition hover:bg-[#0a7a5d] hover:text-white disabled:opacity-60"
+ >
+ {loadingMore ? "Loading..." : "Load more articles"}
+ </button>
+ </div>
+ )}
  </>
+ ) : loading ? (
+ <div className="rounded-[30px] border border-[#e5e9e3] bg-white px-6 py-16 text-center">
+ <p className="text-xs font-black uppercase tracking-[0.2em] text-[#0a7a5d]">
+ Loading stories...
+ </p>
+ </div>
+ ) : error ? (
+ <div className="rounded-[30px] border border-dashed border-[#cbd9ce] bg-white px-6 py-16 text-center">
+ <p className="text-xs font-black uppercase tracking-[0.2em] text-[#0a7a5d]">
+ Unable to load stories
+ </p>
+ <p className="mt-3 text-sm text-[#607168]">{error}</p>
+ </div>
  ) : (
  <div className="rounded-[30px] border border-dashed border-[#cbd9ce] bg-white px-6 py-16 text-center">
  <p className="text-xs font-black uppercase tracking-[0.2em] text-[#0a7a5d]">
