@@ -747,9 +747,9 @@ function HomePage() {
  </p>
  </div>
  ) : (
- cmsEvents.concat(cmsEvents).map((event, index) => (
+ cmsEvents.map((event) => (
  <Link
- key={`${event.id}-${index}`}
+ key={event.id}
  to={`/events/${event.slug}`}
  className="group relative block h-90 w-70 shrink-0 overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-br from-[#025836] via-[#0a7a5d] to-[#013c2d] shadow-[0_18px_40px_rgba(0,0,0,0.16)] transition-all duration-300 hover:-translate-y-2 hover:border-[#f0b620]/60 md:-skew-x-6 md:w-75"
  aria-label={`View ${event.title}`}
@@ -814,6 +814,17 @@ function HomePage() {
  cmsArticles.map((article, index) => (
  <Reveal key={article.id} direction="up" delay={index * 100} className="h-full">
  <article className="card-bounce-hover group flex h-[31rem] flex-col overflow-hidden rounded-[28px] border border-[#dfe9e1] bg-white shadow-[0_16px_35px_rgba(1,68,33,0.06)] hover:border-[#025836]/40">
+ {(article.cover?.url || article.cover?.thumbnailUrl) && (
+ <div className="h-44 w-full overflow-hidden bg-[#dfe9e1]">
+ <img
+ src={article.cover.url || article.cover.thumbnailUrl}
+ alt={article.title}
+ className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+ loading="lazy"
+ decoding="async"
+ />
+ </div>
+ )}
  <div className="flex flex-1 flex-col p-5">
  <span className="inline-flex rounded-full bg-[#f1ffef] px-2.5 py-1 text-xs font-black uppercase tracking-[0.12em] text-[#025836]">
  {article.publishedAt

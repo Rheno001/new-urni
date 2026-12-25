@@ -105,3 +105,85 @@ export const getArticleBySlug = (slug: string) =>
 
 export const listUpcomingEvents = () =>
  getJson<{ success: boolean; data: CmsEvent[] }>("/events");
+
+export type CmsProjectMediaItem = {
+ id: string;
+ projectId: string;
+ title?: string;
+ mediaType?: string;
+ sourceType?: string;
+ url?: string;
+ thumbnailUrl?: string;
+ project?: {
+  id: string;
+  title: string;
+  slug: string;
+  programSlug: string;
+  programName: string;
+ };
+};
+
+export type CmsProject = {
+ id: string;
+ title: string;
+ slug: string;
+ programSlug: string;
+ programName: string;
+ summary?: string;
+ content?: {
+  type?: string;
+  content?: Array<{
+   type?: string;
+   content?: Array<{ type?: string; text?: string }>;
+   attrs?: { src?: string; alt?: string; title?: string; responsive?: boolean };
+  }>;
+ };
+ status?: string;
+ coverMediaId?: string;
+ coverUrl?: string;
+ videoUrl?: string;
+ videoThumbnailUrl?: string;
+ mediaCount?: number;
+ mediaItems?: CmsProjectMediaItem[];
+ publishedAt?: string;
+};
+
+export type CmsProgramme = {
+ programSlug: string;
+ programName: string;
+ projectCount: number;
+};
+
+export const listPublishedProjects = (cursor?: string, limit = 20) => {
+ const params = new URLSearchParams({ limit: String(limit) });
+ if (cursor) params.set("cursor", cursor);
+ return getJson<{ success: boolean; data: CmsProject[]; pagination?: CmsPagination }>(
+  `/projects?${params.toString()}`
+ );
+};
+
+export const listProgrammes = () =>
+ getJson<{ success: boolean; data: CmsProgramme[] }>("/projects/programmes");
+
+export const listProjectsByProgramme = (programSlug: string, cursor?: string, limit = 20) => {
+ const params = new URLSearchParams({ limit: String(limit) });
+ if (cursor) params.set("cursor", cursor);
+ return getJson<{ success: boolean; data: CmsProject[]; pagination?: CmsPagination }>(
+  `/projects/programme/${encodeURIComponent(programSlug)}?${params.toString()}`
+ );
+};
+
+export const getProjectBySlug = (slug: string) =>
+ getJson<{ success: boolean; data: CmsProject }>(
+  `/projects/${encodeURIComponent(slug)}`
+ );
+
+export const getProgrammeRandomImages = (programSlug: string, limit = 12) =>
+ getJson<{ success: boolean; data: CmsProjectMediaItem[] }>(
+  `/projects/programme/${encodeURIComponent(programSlug)}/random-images?limit=${limit}`
+ );
+
+export const getProjectRandomImages = (slug: string, limit = 12) =>
+ getJson<{ success: boolean; data: CmsProjectMediaItem[] }>(
+  `/projects/${encodeURIComponent(slug)}/random-images?limit=${limit}`
+ );

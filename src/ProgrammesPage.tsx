@@ -1,9 +1,20 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Footer } from "./components/landing/Footer/Footer";
 import { Navbar } from "./components/landing/Navbar/Navbar";
 import { Reveal } from "./components/animations/ScrollReveal";
 import { CommunityGallerySection } from "./components/landing/CommunityGallerySection";
+import {
+ getProgrammeRandomImages,
+ getProjectBySlug,
+ getProjectRandomImages,
+ listProgrammes,
+ listProjectsByProgramme,
+ listPublishedProjects,
+ type CmsProgramme,
+ type CmsProject,
+ type CmsProjectMediaItem,
+} from "./services/cms";
 import fopSchoolVisit from "./assets/FOP_school_visit.webp";
 import kujeOutreach from "./assets/Kuje-Correctional-Centre.png";
 import noveltyMatchPhoto from "./assets/URNI-Noveltymatch.png";
@@ -549,13 +560,166 @@ function ProgrammeMediaSections({ programme }: { programme: Programme }) {
  );
 }
 
+function CmsProgrammeCard({
+ programme,
+ index,
+}: {
+ programme: CmsProgramme;
+ index: number;
+}) {
+ const [images, setImages] = useState<CmsProjectMediaItem[]>([]);
+
+ useEffect(() => {
+  let active = true;
+  getProgrammeRandomImages(programme.programSlug, 12)
+   .then((res) => {
+    if (active) setImages(res.data ?? []);
+   })
+   .catch(() => {
+    if (active) setImages([]);
+   });
+  return () => {
+   active = false;
+  };
+ }, [programme.programSlug]);
+
+ const coverSrc = images[0]?.url || images[0]?.thumbnailUrl || programmesHero;
+
+ return (
+  <Reveal direction="up" delay={index * 60}>
+   <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[1.5rem] border border-[#dfe8df] bg-white p-6 shadow-[0_14px_34px_rgba(16,54,39,0.06)] transition hover:-translate-y-1 hover:border-[#0b6749]/35">
+    <div>
+     <div className="relative mb-5 h-44 overflow-hidden rounded-2xl bg-[#dfe9e1]">
+      <img
+       src={coverSrc}
+       alt={programme.programName}
+       className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+       loading="lazy"
+      />
+      {images.length > 1 && (
+       <div className="absolute bottom-2 right-2 flex -space-x-2">
+        {images.slice(1, 5).map((img) => (
+         <img
+          key={img.id}
+          src={img.thumbnailUrl || img.url}
+          alt={img.title ?? programme.programName}
+          className="h-8 w-8 rounded-full border-2 border-white object-cover shadow-sm"
+          loading="lazy"
+         />
+        ))}
+       </div>
+      )}
+     </div>
+     <p className="text-[0.68rem] font-black uppercase tracking-[0.16em] text-[#987222]">
+      {programme.projectCount} {programme.projectCount === 1 ? "project" : "projects"}
+     </p>
+     <h3 className="mt-2 text-2xl font-black tracking-[-0.04em] text-[#123b2b]">
+      {programme.programName}
+     </h3>
+    </div>
+   </div>
+  </Reveal>
+ );
+}
+
+function CmsProjectCard({
+ project,
+ index,
+}: {
+ project: CmsProject;
+ index: number;
+}) {
+ const coverSrc =
+  project.coverUrl ||
+  project.mediaItems?.[0]?.url ||
+  project.mediaItems?.[0]?.thumbnailUrl ||
+  project.videoThumbnailUrl ||
+  programmesHero;
+
+ return (
+  <Reveal direction="up" delay={index * 50} className="h-full">
+   <article className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-[#e3eae3] bg-white shadow-[0_12px_30px_rgba(16,54,39,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#0b6749]/35 hover:shadow-[0_20px_45px_rgba(16,54,39,0.1)]">
+    <Link
+     to={`/programmes/${project.slug}`}
+     className="relative block aspect-[1.55/1] overflow-hidden bg-[#dfe9e1]"
+    >
+     <img
+      src={coverSrc}
+      alt={project.title}
+      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+      loading="lazy"
+     />
+     <span className="absolute left-3.5 top-3.5 rounded-full bg-white/90 px-3 py-1 text-[0.65rem] font-black uppercase tracking-[0.14em] text-[#0b6749] backdrop-blur">
+      {project.programName}
+     </span>
+    </Link>
+    <div className="flex flex-1 flex-col p-5">
+     <h3 className="line-clamp-2 text-xl font-black leading-6 tracking-[-0.03em] text-[#123b2b] transition-colors group-hover:text-[#0b6749]">
+      {project.title}
+     </h3>
+     {project.summary && (
+      <p className="mt-3 line-clamp-3 text-sm leading-6 text-[#5f7066]">
+       {project.summary}
+      </p>
+     )}
+     <Link
+      to={`/programmes/${project.slug}`}
+      className="mt-auto inline-flex w-fit items-center gap-2 pt-5 text-xs font-black uppercase tracking-[0.12em] text-[#0b6749] transition-all hover:gap-3"
+     >
+      View project <span aria-hidden="true">→</span>
+     </Link>
+    </div>
+   </article>
+  </Reveal>
+ );
+}
+
 export function ProgrammesPage() {
- const [activeCategory, setActiveCategory] =
- useState<(typeof categories)[number]>("All projects");
- const visibleProjects =
- activeCategory === "All projects"
- ? projects
- : projects.filter((project) => project.category === activeCategory);
+ const [cmsProgrammes, setCmsProgrammes] = useState<CmsProgramme[]>([]);
+ const [cmsProjects, setCmsProjects] = useState<CmsProject[]>([]);
+ const [activeProgramSlug, setActiveProgramSlug] = useState<string>("all");
+ const [loading, setLoading] = useState(true);
+
+ useEffect(() => {
+  let active = true;
+  setLoading(true);
+  Promise.all([listProgrammes(), listPublishedProjects()])
+   .then(([progRes, projRes]) => {
+    if (!active) return;
+    setCmsProgrammes(progRes.data ?? []);
+    setCmsProjects(projRes.data ?? []);
+   })
+   .catch(() => {
+    if (!active) return;
+    setCmsProgrammes([]);
+    setCmsProjects([]);
+   })
+   .finally(() => {
+    if (active) setLoading(false);
+   });
+  return () => {
+   active = false;
+  };
+ }, []);
+
+ const handleFilterChange = (programSlug: string) => {
+  setActiveProgramSlug(programSlug);
+  setLoading(true);
+  const request =
+   programSlug === "all"
+    ? listPublishedProjects()
+    : listProjectsByProgramme(programSlug);
+  request
+   .then((res) => {
+    setCmsProjects(res.data ?? []);
+   })
+   .catch(() => {
+    setCmsProjects([]);
+   })
+   .finally(() => {
+    setLoading(false);
+   });
+ };
 
  return (
  <div className="w-full overflow-x-clip bg-white text-[#173c2e]">
@@ -687,13 +851,19 @@ export function ProgrammesPage() {
  </Reveal>
 
  <div className="grid gap-4 md:grid-cols-2">
- {featuredProgrammes.map((programme, index) => (
- <ProgrammeCard
- key={programme.slug}
- programme={programme}
- index={index}
- />
- ))}
+ {cmsProgrammes.length > 0 ? (
+  cmsProgrammes.map((programme, index) => (
+   <CmsProgrammeCard
+    key={programme.programSlug}
+    programme={programme}
+    index={index}
+   />
+  ))
+ ) : (
+  <p className="col-span-2 text-center text-sm font-semibold text-[#64756a]">
+   {loading ? "Loading programmes..." : "No programmes available yet."}
+  </p>
+ )}
  </div>
  </div>
  </section>
@@ -723,33 +893,51 @@ export function ProgrammesPage() {
 
  <div
  className="mb-8 flex gap-2 overflow-x-auto pb-2 sm:mb-10 sm:flex-wrap"
- aria-label="Filter projects by category"
+ aria-label="Filter projects by programme"
  >
- {categories.map((category) => (
  <button
- key={category}
- type="button"
- aria-pressed={activeCategory === category}
- onClick={() => setActiveCategory(category)}
- className={`shrink-0 rounded-full border px-4 py-2.5 text-xs font-extrabold transition hover:-translate-y-0.5 hover:shadow-[0_8px_18px_rgba(16,54,39,0.12)] active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08704f] sm:px-5 sm:text-sm ${
- activeCategory === category
- ? "border-[#0b6749] bg-[#0b6749] text-white"
- : "border-[#dfe8df] bg-white text-[#4c6557] hover:border-[#0b6749] hover:text-[#0b6749]"
- }`}
+  type="button"
+  aria-pressed={activeProgramSlug === "all"}
+  onClick={() => handleFilterChange("all")}
+  className={`shrink-0 rounded-full border px-4 py-2.5 text-xs font-extrabold transition hover:-translate-y-0.5 hover:shadow-[0_8px_18px_rgba(16,54,39,0.12)] active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08704f] sm:px-5 sm:text-sm ${
+   activeProgramSlug === "all"
+    ? "border-[#0b6749] bg-[#0b6749] text-white"
+    : "border-[#dfe8df] bg-white text-[#4c6557] hover:border-[#0b6749] hover:text-[#0b6749]"
+  }`}
  >
- {category}
+  All projects
  </button>
+ {cmsProgrammes.map((prog) => (
+  <button
+   key={prog.programSlug}
+   type="button"
+   aria-pressed={activeProgramSlug === prog.programSlug}
+   onClick={() => handleFilterChange(prog.programSlug)}
+   className={`shrink-0 rounded-full border px-4 py-2.5 text-xs font-extrabold transition hover:-translate-y-0.5 hover:shadow-[0_8px_18px_rgba(16,54,39,0.12)] active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08704f] sm:px-5 sm:text-sm ${
+    activeProgramSlug === prog.programSlug
+     ? "border-[#0b6749] bg-[#0b6749] text-white"
+     : "border-[#dfe8df] bg-white text-[#4c6557] hover:border-[#0b6749] hover:text-[#0b6749]"
+   }`}
+  >
+   {prog.programName}
+  </button>
  ))}
  </div>
 
  <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
- {visibleProjects.map((project) => (
- <ProjectCard
- key={project.slug}
- project={project}
- index={projects.indexOf(project)}
- />
- ))}
+ {loading ? (
+  <p className="col-span-3 text-center text-sm font-semibold text-[#64756a]">
+   Loading projects...
+  </p>
+ ) : cmsProjects.length > 0 ? (
+  cmsProjects.map((project, index) => (
+   <CmsProjectCard key={project.id} project={project} index={index} />
+  ))
+ ) : (
+  <p className="col-span-3 text-center text-sm font-semibold text-[#64756a]">
+   No published projects available yet.
+  </p>
+ )}
  </div>
  </div>
  </section>
@@ -881,30 +1069,113 @@ export function RiseUpPatriotsSeriesPage() {
 
 export function ProgrammeDetailPage() {
  const { slug } = useParams<{ slug: string }>();
- const programme = programmes.find((item) => item.slug === slug);
+ const [cmsProject, setCmsProject] = useState<CmsProject | null>(null);
+ const [randomImages, setRandomImages] = useState<CmsProjectMediaItem[]>([]);
+ const [loading, setLoading] = useState(true);
 
- if (!programme) {
- return (
- <div className="flex min-h-screen flex-col bg-white text-[#173c2e]">
- <Navbar />
- <main className="mx-auto flex w-full max-w-[1240px] flex-1 flex-col justify-center px-5 py-20 sm:px-8 lg:px-12">
- <p className="text-xs font-black uppercase tracking-[0.16em] text-[#987222]">
- Programme archive
- </p>
- <h1 className="mt-4 text-4xl font-black tracking-[-0.06em] sm:text-6xl">
- This project could not be found.
- </h1>
- <Link
- to="/programmes"
- className="mt-8 inline-flex w-fit items-center gap-2 font-extrabold text-[#0b6749] hover:text-[#987222]"
- >
- <span aria-hidden="true">←</span> Back to all projects
- </Link>
- </main>
- <Footer />
- </div>
- );
+ useEffect(() => {
+  if (!slug) {
+   setLoading(false);
+   return;
+  }
+  let active = true;
+  setLoading(true);
+  Promise.all([
+   getProjectBySlug(slug).catch(() => null),
+   getProjectRandomImages(slug, 12).catch(() => null),
+  ])
+   .then(([projRes, imgRes]) => {
+    if (!active) return;
+    setCmsProject(projRes?.data ?? null);
+    setRandomImages(imgRes?.data ?? []);
+   })
+   .finally(() => {
+    if (active) setLoading(false);
+   });
+  return () => {
+   active = false;
+  };
+ }, [slug]);
+
+ if (loading) {
+  return (
+   <div className="flex min-h-screen flex-col bg-white text-[#173c2e]">
+    <Navbar />
+    <main className="mx-auto flex w-full max-w-[1240px] flex-1 flex-col justify-center px-5 py-20 sm:px-8 lg:px-12">
+     <p className="text-xs font-black uppercase tracking-[0.16em] text-[#0b6749]">
+      Loading project...
+     </p>
+    </main>
+    <Footer />
+   </div>
+  );
  }
+
+ if (!cmsProject) {
+  return (
+   <div className="flex min-h-screen flex-col bg-white text-[#173c2e]">
+    <Navbar />
+    <main className="mx-auto flex w-full max-w-[1240px] flex-1 flex-col justify-center px-5 py-20 sm:px-8 lg:px-12">
+     <p className="text-xs font-black uppercase tracking-[0.16em] text-[#987222]">
+      Programme archive
+     </p>
+     <h1 className="mt-4 text-4xl font-black tracking-[-0.06em] sm:text-6xl">
+      This project could not be found.
+     </h1>
+     <Link
+      to="/programmes"
+      className="mt-8 inline-flex w-fit items-center gap-2 font-extrabold text-[#0b6749] hover:text-[#987222]"
+     >
+      <span aria-hidden="true">←</span> Back to all projects
+     </Link>
+    </main>
+    <Footer />
+   </div>
+  );
+ }
+
+ const fallbackProgramme = programmes.find((item) => item.slug === slug);
+ const galleryImages =
+  randomImages.length > 0
+   ? randomImages
+   : cmsProject.mediaItems ?? [];
+ const coverImage =
+  cmsProject.coverUrl ||
+  galleryImages[0]?.url ||
+  galleryImages[0]?.thumbnailUrl ||
+  cmsProject.videoThumbnailUrl ||
+  programmesHero;
+
+ const programme: Programme = {
+  slug: cmsProject.slug,
+  category: fallbackProgramme?.category ?? "Patriotism & Civic Action",
+  eyebrow: cmsProject.programName,
+  title: cmsProject.title,
+  summary: cmsProject.summary ?? "",
+  overview:
+   cmsProject.content?.content
+    ?.map((node) => node.content?.map((c) => c.text ?? "").join("") ?? "")
+    .filter(Boolean)
+    .join("\n\n") ||
+   cmsProject.summary ||
+   "",
+  image: coverImage,
+  imageAlt: cmsProject.title,
+  highlights: fallbackProgramme?.highlights ?? [],
+  gallery: galleryImages
+   .filter((img) => Boolean(img.url || img.thumbnailUrl))
+   .map((img) => ({
+    src: (img.url || img.thumbnailUrl) as string,
+    alt: img.title || cmsProject.title,
+   })),
+  publishedDate: cmsProject.publishedAt
+   ? new Intl.DateTimeFormat("en-NG", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+     }).format(new Date(cmsProject.publishedAt))
+   : undefined,
+ };
 
  const facts = [
  { label: "Date", value: programme.date },
