@@ -38,6 +38,7 @@ import aboutHero3 from "./assets/About-hero-3.webp";
 import heartDecoration from "./assets/heart-decoration.svg";
 import brushStrokeGreen from "./assets/brush-stroke-green.svg";
 import yellowRings from "./assets/yellow-rings.svg";
+import pressConferenceImage from "./assets/news3.png";
 import { listPublishedArticles, listUpcomingEvents, type CmsArticle, type CmsEvent } from "./services/cms";
 
 const navItems = [
@@ -814,17 +815,15 @@ function HomePage() {
  cmsArticles.map((article, index) => (
  <Reveal key={article.id} direction="up" delay={index * 100} className="h-full">
  <article className="card-bounce-hover group flex h-[31rem] flex-col overflow-hidden rounded-[28px] border border-[#dfe9e1] bg-white shadow-[0_16px_35px_rgba(1,68,33,0.06)] hover:border-[#025836]/40">
- {(article.cover?.url || article.cover?.thumbnailUrl) && (
  <div className="h-44 w-full overflow-hidden bg-[#dfe9e1]">
  <img
- src={article.cover.url || article.cover.thumbnailUrl}
+ src={article.cover?.url || article.cover?.thumbnailUrl || pressConferenceImage}
  alt={article.title}
  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
  loading="lazy"
  decoding="async"
  />
  </div>
- )}
  <div className="flex flex-1 flex-col p-5">
  <span className="inline-flex rounded-full bg-[#f1ffef] px-2.5 py-1 text-xs font-black uppercase tracking-[0.12em] text-[#025836]">
  {article.publishedAt
@@ -833,7 +832,7 @@ function HomePage() {
  </span>
  <h3 className="mt-4 line-clamp-3 min-h-[5.25rem] text-xl font-black leading-7 tracking-[-0.04em] text-[#0b1511]">{article.title}</h3>
  {(article.summary || article.excerpt) && <p className="mt-3 line-clamp-4 text-sm leading-6 text-[#666]">{article.summary || article.excerpt}</p>}
- <Link to={`/articles/${article.slug}`} className="btn-bounce mt-auto inline-flex w-fit rounded-full border border-[#dfe9e1] px-4 py-2 text-sm font-extrabold uppercase tracking-[0.08em] text-[#025836] transition hover:border-[#025836] hover:bg-[#f1ffef]">
+ <Link to={`/news/${article.slug}`} className="btn-bounce mt-auto inline-flex w-fit rounded-full border border-[#dfe9e1] px-4 py-2 text-sm font-extrabold uppercase tracking-[0.08em] text-[#025836] transition hover:border-[#025836] hover:bg-[#f1ffef]">
  Read more
  </Link>
  </div>
@@ -897,6 +896,7 @@ function App() {
  <Route path="/donate" element={<DonatePage />} />
  <Route path="/news" element={<NewsPage />} />
  <Route path="/news/:slug" element={<NewsArticlePage />} />
+ <Route path="/articles/:slug" element={<NewsArticlePage />} />
  <Route path="/programmes" element={<ProgrammesPage />} />
  <Route
  path="/programmes/rise-up-patriots"
