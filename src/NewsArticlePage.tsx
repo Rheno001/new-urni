@@ -32,18 +32,89 @@ function formatPublishedDate(value?: string) {
  }).format(parsed)
 }
 
+type DocMark = {
+ type: string
+ attrs?: { href?: string; target?: string; color?: string }
+}
+
 type DocNode = {
  type?: string
  text?: string
- attrs?: { level?: number; src?: string; alt?: string; title?: string; responsive?: boolean }
+ marks?: DocMark[]
+ attrs?: { level?: number; src?: string; alt?: string; title?: string; responsive?: boolean; textAlign?: string }
  content?: DocNode[]
 }
 
-function renderInlineText(nodes?: DocNode[]): string {
+function getPlainText(nodes?: DocNode[]): string {
  if (!nodes) return ""
  return nodes
-  .map((node) => (node.text ? node.text : renderInlineText(node.content)))
+  .map((node) => (node.text ? node.text : getPlainText(node.content)))
   .join("")
+}
+
+function renderInlineNodes(nodes?: DocNode[], keyPrefix = "inline"): React.ReactNode {
+ if (!nodes || nodes.length === 0) return null
+ return nodes.map((node, index) => {
+  const key = `${keyPrefix}-${index}`
+  if (node.type === "hardBreak") {
+   return <br key={key} />
+  }
+  if (node.text !== undefined) {
+   let el: React.ReactNode = node.text
+   for (const mark of node.marks ?? []) {
+    switch (mark.type) {
+     case "bold":
+      el = <strong className="font-extrabold text-[#17392c]">{el}</strong>
+      break
+     case "italic":
+      el = <em>{el}</em>
+      break
+     case "underline":
+      el = <u>{el}</u>
+      break
+     case "strike":
+      el = <s>{el}</s>
+      break
+     case "code":
+      el = (
+       <code className="rounded bg-[#edf3ee] px-1.5 py-0.5 text-[0.9em] font-semibold text-[#17392c]">
+        {el}
+       </code>
+      )
+      break
+     case "highlight":
+      el = (
+       <mark
+        className="rounded bg-[#fef08a] px-1 text-[#17392c]"
+        style={mark.attrs?.color ? { backgroundColor: mark.attrs.color } : undefined}
+       >
+        {el}
+       </mark>
+      )
+      break
+     case "textStyle":
+      if (mark.attrs?.color) {
+       el = <span style={{ color: mark.attrs.color }}>{el}</span>
+      }
+      break
+     case "link":
+      el = (
+       <a
+        href={mark.attrs?.href ?? "#"}
+        target={mark.attrs?.target ?? "_blank"}
+        rel="noopener noreferrer"
+        className="font-semibold text-[#0a7a5d] underline decoration-[#0a7a5d]/40 underline-offset-2 transition hover:text-[#075d46]"
+       >
+        {el}
+       </a>
+      )
+      break
+    }
+   }
+   return <span key={key}>{el}</span>
+  }
+  return <span key={key}>{renderInlineNodes(node.content, key)}</span>
+ })
 }
 
 function renderDocNodes(nodes?: DocNode[]) {
@@ -53,34 +124,32 @@ function renderDocNodes(nodes?: DocNode[]) {
   switch (node.type) {
    case "heading": {
     const level = node.attrs?.level ?? 2
-    const text = renderInlineText(node.content)
+    const content = renderInlineNodes(node.content, key)
     if (level <= 2) {
      return (
       <h2 key={key} className="text-xl font-black tracking-[-0.035em] text-[#17392c] sm:text-2xl">
-       {text}
+       {content}
       </h2>
      )
     }
     return (
      <h3 key={key} className="text-lg font-black tracking-[-0.03em] text-[#17392c] sm:text-xl">
-      {text}
+      {content}
      </h3>
     )
    }
    case "paragraph": {
-    const text = renderInlineText(node.content)
-    if (!text.trim()) return null
+    if (!getPlainText(node.content).trim()) return null
     return (
      <p key={key} className="text-base leading-8 text-[#53665b] sm:text-[1.05rem]">
-      {text}
+      {renderInlineNodes(node.content, key)}
      </p>
     )
    }
    case "blockquote": {
-    const text = renderInlineText(node.content)
     return (
      <blockquote key={key} className="border-l-[3px] border-[#f0b620] pl-5 text-lg font-semibold italic leading-8 text-[#203c30]">
-      {text}
+      {renderInlineNodes(node.content, key)}
      </blockquote>
     )
    }
@@ -88,7 +157,7 @@ function renderDocNodes(nodes?: DocNode[]) {
     return (
      <ul key={key} className="list-disc space-y-2 pl-6 text-base leading-8 text-[#53665b]">
       {node.content?.map((item, idx) => (
-       <li key={`${key}-li-${idx}`}>{renderInlineText(item.content)}</li>
+       <li key={`${key}-li-${idx}`}>{renderInlineNodes(item.content, `${key}-li-${idx}`)}</li>
       ))}
      </ul>
     )
@@ -96,7 +165,7 @@ function renderDocNodes(nodes?: DocNode[]) {
     return (
      <ol key={key} className="list-decimal space-y-2 pl-6 text-base leading-8 text-[#53665b]">
       {node.content?.map((item, idx) => (
-       <li key={`${key}-li-${idx}`}>{renderInlineText(item.content)}</li>
+       <li key={`${key}-li-${idx}`}>{renderInlineNodes(item.content, `${key}-li-${idx}`)}</li>
       ))}
      </ol>
     )
@@ -113,12 +182,12 @@ function renderDocNodes(nodes?: DocNode[]) {
      </figure>
     ) : null
    default: {
-    const text = renderInlineText(node.content)
-    return text ? (
+    if (!getPlainText(node.content).trim()) return null
+    return (
      <p key={key} className="text-base leading-8 text-[#53665b] sm:text-[1.05rem]">
-      {text}
+      {renderInlineNodes(node.content, key)}
      </p>
-    ) : null
+    )
    }
   }
  })
