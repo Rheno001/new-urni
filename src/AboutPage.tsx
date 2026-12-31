@@ -72,9 +72,9 @@ const pillars = [
  number: "04",
  category: "Who we serve",
  title: "Our target audience",
- description:
- "Nigerians as individuals—at home and abroad—with a role in shaping our shared future.",
+ description: "Nigerians as individuals with a role in shaping our shared future:",
  icon: "audience",
+ points: ["1. At home", "2. Abroad"],
  },
 ] as const;
 
@@ -355,7 +355,7 @@ export function AboutPage() {
  {pillar.description}
  </p>
  {"points" in pillar && (
- <ul className="mt-4 flex list-none flex-wrap justify-center gap-2 p-0">
+ <ul className="mt-2 flex list-none flex-wrap justify-center gap-2 p-0">
  {pillar.points.map((point) => (
  <li
  key={point}

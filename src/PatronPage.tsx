@@ -4,24 +4,6 @@ import { Footer } from "./components/landing/Footer/Footer";
 import { Navbar } from "./components/landing/Navbar/Navbar";
 import patronImage from "./assets/Patron-img.png";
 
-const focusAreas = [
- {
- number: "01",
- title: "Peace",
- description: "A commitment to dialogue, understanding, and lasting progress.",
- },
- {
- number: "02",
- title: "Development",
- description: "Public service shaped by the belief that communities can thrive.",
- },
- {
- number: "03",
- title: "Global cooperation",
- description: "Building stronger connections between Nigeria and the world.",
- },
-];
-
 export function PatronPage() {
  return (
  <div className="min-h-screen bg-[#f7f8f4] text-[#19372d]">
@@ -85,69 +67,30 @@ export function PatronPage() {
 
  <section
  id="biography"
- className="scroll-mt-28 px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-20"
+ className="scroll-mt-28 px-5 py-10 sm:px-8 sm:py-12 lg:px-12"
  >
- <div className="mx-auto grid max-w-[1100px] gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
- <Reveal direction="right">
+ <div className="mx-auto max-w-[900px]">
+ <Reveal direction="up">
  <p className="font-['Caveat'] text-3xl font-bold text-[#bd8610]">
  A life in service
  </p>
- <h2 className="mt-3 text-3xl font-black leading-tight tracking-[-0.055em] text-[#102e25] sm:text-4xl">
+ <h2 className="mt-2 border-b border-[#dfe7df] pb-5 text-3xl font-black leading-tight tracking-[-0.055em] text-[#102e25] sm:text-4xl">
  Diplomacy with a spirit of unity
  </h2>
- </Reveal>
- <Reveal direction="left">
- <p className="text-base leading-8 text-[#52615b] sm:text-lg">
+ <div className="mt-6 space-y-5 text-base leading-8 text-[#52615b] sm:columns-2 sm:gap-10 sm:text-lg">
+ <p className="first-letter:float-left first-letter:mr-2.5 first-letter:text-5xl first-letter:font-black first-letter:leading-none first-letter:text-[#0a7a5d]">
  Ambassador Hassan Ardo Tukur is a Nigerian diplomat whose
  public service reflects a commitment to peace, development,
  and international relations. His work has championed
  Nigeria&apos;s connections abroad and the importance of unity.
  </p>
- <p className="mt-5 text-base leading-8 text-[#52615b] sm:text-lg">
+ <p>
  These ideals align with URNI&apos;s work to project a positive
  image of Nigeria and inspire Nigerians to contribute to the
  country&apos;s development.
  </p>
- </Reveal>
- </div>
- </section>
-
- <section className="px-5 pb-16 sm:px-8 lg:px-12 lg:pb-24">
- <div className="mx-auto max-w-[1100px]">
- <Reveal>
- <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
- <div>
- <p className="text-xs font-black uppercase tracking-[0.2em] text-[#0a7a5d]">
- A legacy of engagement
- </p>
- <h2 className="mt-3 text-3xl font-black tracking-[-0.055em] text-[#102e25] sm:text-4xl">
- Values reflected in his work
- </h2>
- </div>
- <p className="max-w-md text-sm leading-6 text-[#607168]">
- Principles that connect diplomacy, public service, and
- Nigeria&apos;s place in the world.
- </p>
  </div>
  </Reveal>
-
- <div className="mt-8 grid gap-4 md:grid-cols-3">
- {focusAreas.map((area, index) => (
- <Reveal key={area.number} delay={index * 100}>
- <article className="h-full rounded-[24px] border border-[#e2e9df] bg-white p-6 shadow-[0_14px_40px_rgba(17,48,34,0.05)] sm:p-7">
- <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#f2bf4b]/20 text-sm font-black text-[#91650b]">
- {area.number}
- </span>
- <h3 className="mt-6 text-xl font-black tracking-[-0.04em] text-[#102e25]">
- {area.title}
- </h3>
- <p className="mt-3 text-sm leading-6 text-[#607168]">
- {area.description}
- </p>
- </article>
- </Reveal>
- ))}
- </div>
  </div>
  </section>
 

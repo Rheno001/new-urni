@@ -1,10 +1,8 @@
 import { useState } from "react";
 import deMiposLogo from "../../assets/DE MIPOS LUXURY SUITE.png";
 import eagleNetLogo from "../../assets/EAGLENET LOGISTICS.png";
-import ipnxLogo from "../../assets/IPNX.png";
 import modernShelterLogo from "../../assets/MODERN SHELTER.png";
 import noaLogo from "../../assets/NOA 1.png";
-import ariseNewsLogo from "../../assets/ARISE NEWS.png";
 import cgsLogo from "../../assets/CGS-logo.png";
 import channelsLogo from "../../assets/CHANNELS-logo.png";
 
@@ -29,12 +27,6 @@ const SPONSORS: Sponsor[] = [
  scale: "scale-105",
  },
  {
- name: "ipNX Nigeria",
- category: "Broadband & ICT",
- logo: ipnxLogo,
- scale: "scale-95",
- },
- {
  name: "Modern Shelter",
  category: "Real Estate & Infrastructure",
  logo: modernShelterLogo,
@@ -45,12 +37,6 @@ const SPONSORS: Sponsor[] = [
  category: "Government Partner",
  logo: noaLogo,
  scale: "scale-100",
- },
- {
- name: "ARISE News",
- category: "Broadcasting & Media",
- logo: ariseNewsLogo,
- scale: "scale-95",
  },
  {
  name: "CGS",
